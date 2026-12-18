@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anubhav Anand — Split Monograph</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --oxblood: #2C0E14;
+      --oxblood-soft: #431821;
+      --alabaster: #F5EFE4;
+      --alabaster-card: #ECE3D3;
+      --sand: #D8C8AE;
+      --ink: #1C1214;
+      --ink-muted: #5A484B;
+      --font-serif: 'Fraunces', Georgia, serif;
+      --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+      --tile-bg: #ffffff;
+      --plate-bg: #ffffff;
+    }
+
+    html[data-theme="dark"] {
+      --oxblood: #230B10;
+      --oxblood-soft: #38131B;
+      --alabaster: #181415;
+      --alabaster-card: #241D1F;
+      --sand: #54423C;
+      --ink: #F2EAE4;
+      --ink-muted: #BFAEA7;
+      --tile-bg: #241D1F;
+      --plate-bg: #F5EFE4;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background: var(--alabaster);
+      color: var(--ink);
+      font-size: 16px;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .split-shell {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 100vh;
+    }
+
+    /* Left Pinned Oxblood Masthead */
+    .left-masthead {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      background: var(--oxblood);
+      color: var(--alabaster);
+      padding: 2.75rem 3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 1px solid var(--sand);
+    }
+
+    .masthead-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.06em;
+      color: var(--sand);
+      border-bottom: 1px solid rgba(216, 200, 174, 0.25);
+      padding-bottom: 1rem;
+    }
+
+    .theme-toggle {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      background: transparent;
+      color: var(--alabaster);
+      border: 1px solid rgba(216, 200, 174, 0.45);
+      padding: 0.25rem 0.6rem;
+      cursor: pointer;
+    }
+
+    .active-indicator {
+      color: var(--alabaster);
+      font-weight: 500;
+    }
+
+    .masthead-hero {
+      margin: auto 0;
+      padding: 2rem 0;
+    }
+
+    .masthead-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--sand);
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(3.4rem, 6.2vw, 5.8rem);
+      font-weight: 700;
+      line-height: 0.94;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+    }
+
+    h1 em {
+      font-style: italic;
+      font-weight: 500;
+      color: var(--sand);
+    }
+
+    .masthead-bio {
+      color: rgba(245, 239, 228, 0.85);
+      max-width: 44ch;
+      font-size: 1rem;
+    }
+
+    .masthead-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+      border-top: 1px solid rgba(216, 200, 174, 0.25);
+      padding-top: 1.25rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+    }
+
+    .masthead-nav a {
+      color: var(--sand);
+      padding: 0.35rem 0;
+      border-bottom: 1px solid transparent;
+      transition: color 150ms ease, border-color 150ms ease;
+    }
+
+    .masthead-nav a:hover,
+    .masthead-nav a.is-current {
+      color: var(--alabaster);
+      border-bottom-color: var(--sand);
+    }
+
+    /* Right Alabaster Scroll Canvas */
+    .right-canvas {
+      padding: 3.5rem 3.5rem 5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 4.5rem;
+    }
+
+    .section-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--oxblood);
+      border-bottom: 1px solid var(--sand);
+      padding-bottom: 0.65rem;
+      margin-bottom: 2rem;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .pull-quote {
+      font-family: var(--font-serif);
+      font-size: clamp(1.6rem, 2.5vw, 2.15rem);
+      line-height: 1.28;
+      color: var(--ink);
+      margin-bottom: 1.5rem;
+    }
+
+    .pull-quote em {
+      font-style: italic;
+      color: var(--oxblood);
+    }
+
+    /* Project Spreads */
+    .spread {
+      border-bottom: 1px solid var(--sand);
+      padding-bottom: 2.75rem;
+      margin-bottom: 2.75rem;
+    }
+
+    .spread:last-of-type {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .spread-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .spread-head h2 {
+      font-family: var(--font-serif);
+      font-size: 2.1rem;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .spread-badge {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      padding: 0.2rem 0.6rem;
+      border: 1px solid var(--oxblood);
+      color: var(--oxblood);
+    }
+
+    .spread-copy {
+      color: var(--ink-muted);
+      margin-bottom: 1.25rem;
+      max-width: 58ch;
+    }
+
+    .plate-frame {
+      background: var(--plate-bg);
+      border: 1px solid var(--sand);
+      padding: 1.15rem;
+      margin-bottom: 1rem;
+    }
+
+    .plate-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .drawer-btn {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      background: var(--alabaster-card);
+      border: 1px solid var(--sand);
+      color: var(--ink);
+      padding: 0.5rem 0.9rem;
+      cursor: pointer;
+      transition: background-color 140ms ease;
+    }
+
+    .drawer-btn:hover {
+      background: var(--sand);
+    }
+
+    .spec-drawer {
+      display: none;
+      margin-top: 1rem;
+      padding: 1rem 1.25rem;
+      background: var(--alabaster-card);
+      border-left: 3px solid var(--oxblood);
+      font-size: 0.92rem;
+    }
+
+    .spec-drawer.open {
+      display: block;
+    }
+
+    .spec-drawer ul {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.45rem 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+    }
+
+    .runtime-notice {
+      padding: 1rem 1.25rem;
+      background: var(--alabaster-card);
+      border: 1px dashed var(--oxblood);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--oxblood);
+    }
+
+    /* Stack Table */
+    .stack-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .stack-row {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--sand);
+    }
+
+    .stack-row dt {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      color: var(--oxblood);
+    }
+
+    .stack-row dd {
+      color: var(--ink);
+      font-size: 0.96rem;
+    }
+
+    /* Contact */
+    .contact-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+    }
+
+    .contact-tile {
+      border: 1px solid var(--sand);
+      background: var(--tile-bg);
+      padding: 0.9rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      transition: border-color 140ms ease;
+    }
+
+    a.contact-tile:hover {
+      border-color: var(--oxblood);
+    }
+
+    .contact-tile.slot {
+      background: var(--alabaster-card);
+      color: var(--ink-muted);
+    }
+
+    @media (max-width: 960px) {
+      .split-shell {
+        grid-template-columns: 1fr;
+      }
+      .left-masthead {
+        position: static;
+        height: auto;
+        padding: 2rem 1.5rem;
+        border-right: none;
+        border-bottom: 1px solid var(--sand);
+      }
+      .right-canvas {
+        padding: 2.5rem 1.5rem 4rem;
+      }
+      .masthead-nav {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .spec-drawer ul, .contact-list, .stack-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="split-shell">
+    <aside class="left-masthead">
+      <div class="masthead-top">
+        <span>MONOGRAPH 07</span>
+        <span class="active-indicator" id="live-section">01 / OVERVIEW</span>
+        <button class="theme-toggle" id="theme-toggle" type="button">Theme: Light</button>
+      </div>
+
+      <div class="masthead-hero">
+        <span class="masthead-kicker">Systems · Mobile · Full-Stack</span>
+        <h1>Anubhav<br /><em>Anand</em></h1>
+        <p class="masthead-bio">
+          3rd-year B.Tech CSE (AIML) student at KCC Institute of Technology and Management, Greater Noida (AKTU). Building offline-first mobile apps, full-stack systems, and Linux tooling.
+        </p>
+      </div>
+
+      <nav class="masthead-nav" aria-label="Section navigation">
+        <a href="#overview" data-sec="01 / OVERVIEW" class="is-current">01 Overview</a>
+        <a href="#projects" data-sec="02 / PROJECTS">02 Projects</a>
+        <a href="#stack" data-sec="03 / STACK">03 Stack</a>
+        <a href="#contact" data-sec="04 / CONTACT">04 Contact</a>
+      </nav>
+    </aside>
+
+    <main class="right-canvas">
+      <section id="overview" data-observe="01 / OVERVIEW">
+        <div class="section-eyebrow">
+          <span>01 / Practice</span>
+          <span>Noida / Greater Noida, India</span>
+        </div>
+        <p class="pull-quote">
+          Engineering software that stays <em>deterministic</em> offline, keeps sensitive inspection <em>local</em>, and bridges mobile devices with Linux internals.
+        </p>
+        <p class="spread-copy">
+          Currently seeking software engineering, systems, mobile, and full-stack internships. Live repository metrics and DSA stats are wired to be fetched from the backend at runtime: <strong>[Backend Fetch Slot]</strong>.
+        </p>
+      </section>
+
+      <section id="projects" data-observe="02 / PROJECTS">
+        <div class="section-eyebrow">
+          <span>02 / Selected Spreads</span>
+          <span>3 Core Systems</span>
+        </div>
+
+        <article class="spread">
+          <div class="spread-head">
+            <h2>AK EMS Mobile</h2>
+            <span class="spread-badge">v1.1.0 · 214 Tests</span>
+          </div>
+          <p class="spread-copy">
+            Offline-first Android expense manager built with Expo (SDK 57), React Native, TypeScript, <code>expo-sqlite</code>, <code>drizzle-orm</code>, and <code>zustand</code>.
+          </p>
+          <div class="plate-frame">
+            <svg viewBox="0 0 380 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="AK EMS Mobile pipeline plate">
+              <rect x="6" y="16" width="106" height="36" stroke="#2C0E14" stroke-width="1.5" />
+              <text x="59" y="38" text-anchor="middle" font-family="monospace" font-size="10" fill="#1C1214">Expo RN + TS</text>
+              <line x1="112" y1="34" x2="136" y2="34" stroke="#2C0E14" stroke-width="1.5" />
+              <rect x="136" y="16" width="106" height="36" stroke="#2C0E14" stroke-width="1.5" fill="#F5EFE4" />
+              <text x="189" y="38" text-anchor="middle" font-family="monospace" font-size="10" fill="#2C0E14">SQLite/Drizzle</text>
+              <line x1="242" y1="34" x2="266" y2="34" stroke="#2C0E14" stroke-width="1.5" />
+              <rect x="266" y="16" width="108" height="36" stroke="#2C0E14" stroke-width="1.5" fill="#2C0E14" />
+              <text x="320" y="38" text-anchor="middle" font-family="monospace" font-size="10" fill="#F5EFE4">C/JNI HDiff</text>
+              <text x="190" y="88" text-anchor="middle" font-family="monospace" font-size="9" fill="#5A484B">WebP Receipts · SMS Bill Splits · Geofenced Alerts · WebView PDF</text>
+            </svg>
+          </div>
+          <button class="drawer-btn" type="button" aria-expanded="false">Inspect Architecture Notes +</button>
+          <div class="spec-drawer">
+            <ul>
+              <li>Multi-wallet balance ledger</li>
+              <li>Bill splitting with SMS alerts</li>
+              <li>Geofenced payment reminders</li>
+              <li>Compressed WebP receipt storage</li>
+              <li>Off-screen WebView PDF extraction</li>
+              <li>Per-ABI HDiffPatch (C/JNI bridge)</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="spread">
+          <div class="spread-head">
+            <h2>TrustCore</h2>
+            <span class="spread-badge">Top 25 / 125 Teams</span>
+          </div>
+          <p class="spread-copy">
+            Local, privacy-focused AI inspection workbench built at Build with भारत 4.0 hackathon (KCC Institute of Technology and Management, Oct 2026) with Team BellTech Bunch.
+          </p>
+          <div class="plate-frame">
+            <svg viewBox="0 0 380 96" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="TrustCore local boundary plate">
+              <rect x="10" y="10" width="360" height="76" stroke="#2C0E14" stroke-width="1.5" stroke-dasharray="5 3" />
+              <rect x="28" y="28" width="96" height="40" stroke="#2C0E14" stroke-width="1.5" fill="#F5EFE4" />
+              <text x="76" y="52" text-anchor="middle" font-family="monospace" font-size="10" fill="#1C1214">Local Input</text>
+              <line x1="124" y1="48" x2="146" y2="48" stroke="#2C0E14" stroke-width="1.5" />
+              <rect x="146" y="28" width="96" height="40" stroke="#2C0E14" stroke-width="1.5" fill="#2C0E14" />
+              <text x="194" y="52" text-anchor="middle" font-family="monospace" font-size="10" fill="#F5EFE4">AI Inspect</text>
+              <line x1="242" y1="48" x2="264" y2="48" stroke="#2C0E14" stroke-width="1.5" />
+              <rect x="264" y="28" width="88" height="40" stroke="#2C0E14" stroke-width="1.5" />
+              <text x="308" y="52" text-anchor="middle" font-family="monospace" font-size="10" fill="#1C1214">Audit Out</text>
+            </svg>
+          </div>
+          <button class="drawer-btn" type="button" aria-expanded="false">Inspect Hackathon Notes +</button>
+          <div class="spec-drawer">
+            <ul>
+              <li>Build with भारत 4.0 (Oct 2026)</li>
+              <li>Selected Top 25 of 125 teams</li>
+              <li>Team BellTech Bunch</li>
+              <li>Local-first privacy architecture</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="spread">
+          <div class="spread-head">
+            <h2>Ubuntu PAM + Android Auth</h2>
+            <span class="spread-badge">In Progress</span>
+          </div>
+          <p class="spread-copy">
+            Custom Linux Pluggable Authentication Module and background daemon paired with a companion Android app for biometric <code>sudo</code> and login authentication over LAN or internet with password fallback.
+          </p>
+          <div class="plate-frame">
+            <svg viewBox="0 0 380 96" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Ubuntu PAM and Android auth plate">
+              <rect x="10" y="18" width="96" height="36" stroke="#2C0E14" stroke-width="1.5" />
+              <text x="58" y="40" text-anchor="middle" font-family="monospace" font-size="10" fill="#1C1214">sudo / login</text>
+              <line x1="106" y1="36" x2="138" y2="36" stroke="#2C0E14" stroke-width="1.5" />
+              <rect x="138" y="18" width="104" height="36" stroke="#2C0E14" stroke-width="1.5" fill="#2C0E14" />
+              <text x="190" y="40" text-anchor="middle" font-family="monospace" font-size="10" fill="#F5EFE4">PAM Daemon</text>
+              <line x1="242" y1="36" x2="274" y2="36" stroke="#2C0E14" stroke-width="1.5" />
+              <rect x="274" y="18" width="96" height="60" stroke="#2C0E14" stroke-width="1.5" fill="#F5EFE4" />
+              <text x="322" y="46" text-anchor="middle" font-family="monospace" font-size="10" fill="#2C0E14">Android</text>
+              <text x="322" y="60" text-anchor="middle" font-family="monospace" font-size="9" fill="#5A484B">Biometric</text>
+              <text x="135" y="76" text-anchor="middle" font-family="monospace" font-size="9" fill="#5A484B">Fallback: Standard Linux Password</text>
+            </svg>
+          </div>
+          <button class="drawer-btn" type="button" aria-expanded="false">Inspect System Notes +</button>
+          <div class="spec-drawer">
+            <ul>
+              <li>Custom Linux PAM module</li>
+              <li>Background host daemon</li>
+              <li>Companion Android client</li>
+              <li>LAN / Internet + password fallback</li>
+            </ul>
+          </div>
+        </article>
+
+        <div class="runtime-notice">
+          Database Slot: Additional projects will be fetched dynamically from the backend when deployed.
+        </div>
+      </section>
+
+      <section id="stack" data-observe="03 / STACK">
+        <div class="section-eyebrow">
+          <span>03 / Technical Stack</span>
+          <span>Verified</span>
+        </div>
+        <dl class="stack-rows">
+          <div class="stack-row">
+            <dt>Languages</dt>
+            <dd>Java, JavaScript, TypeScript, C, C++ (foundational), Dart, Rust</dd>
+          </div>
+          <div class="stack-row">
+            <dt>Web &amp; Backend</dt>
+            <dd>React, Next.js, SolidJS, Node.js, SQLite / Drizzle ORM</dd>
+          </div>
+          <div class="stack-row">
+            <dt>Mobile &amp; Desktop</dt>
+            <dd>React Native / Expo, Flutter, Electron, Tauri</dd>
+          </div>
+          <div class="stack-row">
+            <dt>Environment</dt>
+            <dd>Ubuntu Linux, Git, B.Tech CSE (AIML) coursework</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section id="contact" data-observe="04 / CONTACT">
+        <div class="section-eyebrow">
+          <span>04 / Contact &amp; Links</span>
+          <span>Internships</span>
+        </div>
+        <div class="contact-list">
+          <a class="contact-tile" href="https://github.com/anubhav-anand22" target="_blank" rel="noopener noreferrer">
+            <span>GitHub</span>
+            <span>anubhav-anand22 -&gt;</span>
+          </a>
+          <div class="contact-tile slot">
+            <span>Email</span>
+            <span>[Add email]</span>
+          </div>
+          <div class="contact-tile slot">
+            <span>LinkedIn</span>
+            <span>[Add LinkedIn]</span>
+          </div>
+          <div class="contact-tile slot">
+            <span>Resume</span>
+            <span>[Add PDF link]</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const btn = document.getElementById('theme-toggle');
+      const saved = localStorage.getItem('portfolio-theme');
+      const initial = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      const apply = (t) => {
+        root.setAttribute('data-theme', t);
+        if (btn) btn.textContent = t === 'dark' ? 'Theme: Dark' : 'Theme: Light';
+      };
+      apply(initial);
+      if (btn) {
+        btn.addEventListener('click', () => {
+          const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          localStorage.setItem('portfolio-theme', next);
+          apply(next);
+        });
+      }
+    })();
+
+    document.querySelectorAll('.drawer-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const drawer = btn.nextElementSibling;
+        const isOpen = drawer.classList.toggle('open');
+        btn.setAttribute('aria-expanded', String(isOpen));
+        btn.textContent = isOpen ? 'Hide Notes −' : 'Inspect Notes +';
+      });
+    });
+
+    const indicator = document.getElementById('live-section');
+    const navLinks = document.querySelectorAll('.masthead-nav a');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const label = entry.target.getAttribute('data-observe');
+          if (indicator && label) indicator.textContent = label;
+          navLinks.forEach((a) => {
+            a.classList.toggle('is-current', a.getAttribute('data-sec') === label);
+          });
+        }
+      });
+    }, { rootMargin: '-35% 0px -50% 0px' });
+
+    document.querySelectorAll('[data-observe]').forEach((sec) => observer.observe(sec));
+  </script>
+</body>
+</html>

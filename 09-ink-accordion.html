@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anubhav Anand — Ink &amp; Chartreuse Gallery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --espresso: #11100E;
+      --bone: #F3EEE4;
+      --bone-deep: #E5DEC9;
+      --chartreuse: #CBEF32;
+      --font-display: 'Syne', 'Arial Black', sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --body-bg: #ffffff;
+      --body-ink: #36342F;
+      --plate-bg: #F3EEE4;
+    }
+
+    html[data-theme="dark"] {
+      --espresso: #F3EEE4;
+      --bone: #141311;
+      --bone-deep: #1E1C19;
+      --chartreuse: #CBEF32;
+      --body-bg: #1B1A17;
+      --body-ink: #C8C2B6;
+      --plate-bg: #F3EEE4;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background: var(--bone);
+      color: var(--espresso);
+      font-size: 16px;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.15rem 2rem;
+      border-bottom: 2px solid var(--espresso);
+      background: var(--bone);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .topbar nav {
+      display: flex;
+      gap: 1.25rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .theme-toggle {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      background: transparent;
+      color: var(--espresso);
+      border: 1.5px solid var(--espresso);
+      padding: 0.25rem 0.65rem;
+      cursor: pointer;
+    }
+
+    .topbar nav a {
+      padding: 0.2rem 0.5rem;
+      transition: background-color 120ms ease;
+    }
+
+    .topbar nav a:hover {
+      background: var(--chartreuse);
+    }
+
+    /* Hero */
+    .hero {
+      background: #11100E;
+      color: #F3EEE4;
+      padding: 4rem 2rem 3.5rem;
+      border-bottom: 2px solid var(--espresso);
+    }
+
+    .hero-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: var(--chartreuse);
+      color: var(--espresso);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.3rem 0.75rem;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(3.6rem, 9.5vw, 8.2rem);
+      font-weight: 800;
+      line-height: 0.88;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+    }
+
+    .hero-bottom {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 2rem;
+      border-top: 1px solid rgba(243, 238, 228, 0.25);
+      padding-top: 1.5rem;
+      align-items: start;
+    }
+
+    .hero-lead {
+      font-size: 1.08rem;
+      max-width: 58ch;
+      color: rgba(243, 238, 228, 0.9);
+    }
+
+    .hero-facts {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--chartreuse);
+      display: grid;
+      gap: 0.45rem;
+    }
+
+    /* Pause-on-hover CSS Marquee Ticker */
+    .ticker-wrap {
+      background: var(--chartreuse);
+      color: var(--espresso);
+      border-bottom: 2px solid var(--espresso);
+      overflow: hidden;
+      padding: 0.7rem 0;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .ticker-track {
+      display: inline-block;
+      animation: marquee 28s linear infinite;
+    }
+
+    .ticker-wrap:hover .ticker-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Full-Width Expanding Accordion Showcase */
+    .accordion-section {
+      border-bottom: 2px solid var(--espresso);
+    }
+
+    .sec-bar {
+      padding: 1.25rem 2rem;
+      border-bottom: 2px solid var(--espresso);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      background: var(--bone-deep);
+    }
+
+    .acc-item {
+      border-bottom: 2px solid var(--espresso);
+    }
+
+    .acc-item:last-child {
+      border-bottom: none;
+    }
+
+    .acc-trigger {
+      width: 100%;
+      background: var(--bone);
+      color: var(--espresso);
+      border: none;
+      text-align: left;
+      cursor: pointer;
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: 90px 1.6fr 1fr 120px;
+      align-items: center;
+      gap: 1.5rem;
+      transition: background-color 140ms ease;
+    }
+
+    .acc-trigger:hover {
+      background: var(--chartreuse);
+    }
+
+    .acc-item[data-open="true"] .acc-trigger {
+      background: #11100E;
+      color: var(--chartreuse);
+    }
+
+    .acc-num {
+      font-family: var(--font-display);
+      font-size: 2.6rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .acc-name {
+      font-family: var(--font-display);
+      font-size: clamp(1.7rem, 3vw, 2.5rem);
+      font-weight: 700;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    .acc-sub {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      opacity: 0.8;
+    }
+
+    .acc-ind {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .acc-body {
+      display: none;
+      background: var(--body-bg);
+      padding: 2.25rem 2rem;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 2.5rem;
+      border-top: 2px solid var(--espresso);
+    }
+
+    .acc-item[data-open="true"] .acc-body {
+      display: grid;
+    }
+
+    .acc-copy p {
+      color: var(--body-ink);
+      font-size: 1.02rem;
+      max-width: 60ch;
+      margin-bottom: 1.25rem;
+    }
+
+    .acc-points {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.55rem 1.25rem;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+    }
+
+    .acc-points li::before {
+      content: "■ ";
+      color: var(--espresso);
+    }
+
+    .acc-schematic {
+      border: 2px solid var(--espresso);
+      background: var(--plate-bg);
+      padding: 1.15rem;
+    }
+
+    .acc-schematic svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Stack & Runtime */
+    .stack-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 2px solid var(--espresso);
+    }
+
+    .stack-box {
+      padding: 2rem;
+      border-right: 2px solid var(--espresso);
+    }
+
+    .stack-box:last-child {
+      border-right: none;
+      background: var(--chartreuse);
+      color: #11100E;
+    }
+
+    .stack-box h2 {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .stack-box p {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      line-height: 1.8;
+    }
+
+    /* Footer */
+    footer {
+      background: #11100E;
+      color: #F3EEE4;
+      padding: 2.5rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a, .footer-links span {
+      border: 1.5px solid var(--bone);
+      padding: 0.45rem 0.85rem;
+      transition: background-color 120ms ease, color 120ms ease;
+    }
+
+    .footer-links a:hover {
+      background: var(--chartreuse);
+      border-color: var(--chartreuse);
+      color: var(--espresso);
+    }
+
+    .footer-links span {
+      border-style: dashed;
+      opacity: 0.75;
+    }
+
+    @media (max-width: 900px) {
+      .hero-bottom, .acc-body, .stack-grid {
+        grid-template-columns: 1fr;
+      }
+      .acc-trigger {
+        grid-template-columns: 60px 1fr auto;
+      }
+      .acc-sub {
+        display: none;
+      }
+      .stack-box {
+        border-right: none;
+        border-bottom: 2px solid var(--espresso);
+      }
+      .stack-box:last-child {
+        border-bottom: none;
+      }
+      .acc-points {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .ticker-track { animation: none; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div>ANUBHAV ANAND // GALLERY 09</div>
+    <nav aria-label="Primary">
+      <a href="#projects">Projects</a>
+      <a href="#stack">Stack</a>
+      <a href="#contact">Contact</a>
+      <button class="theme-toggle" id="theme-toggle" type="button">Theme: Light</button>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="hero-tag">Systems · Mobile · Full-Stack</span>
+      <h1>Anubhav<br />Anand</h1>
+      <div class="hero-bottom">
+        <p class="hero-lead">
+          3rd-year B.Tech CSE (AIML) student at KCC Institute of Technology and Management, Greater Noida (AKTU). Building offline-first Android software, full-stack web apps, and Linux PAM tooling.
+        </p>
+        <div class="hero-facts">
+          <div>NOIDA / GREATER NOIDA, INDIA</div>
+          <div>SEEKING SWE &amp; SYSTEMS INTERNSHIPS</div>
+          <div>LIVE STATS: [BACKEND FETCH SLOT]</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker-wrap" aria-label="Technical stack marquee">
+    <div class="ticker-track">
+      AK EMS MOBILE (v1.1.0) · TRUSTCORE (TOP 25 / 125) · UBUNTU PAM + ANDROID AUTH · TYPESCRIPT · RUST · C · JAVA · DART · REACT · NEXT.JS · SOLIDJS · EXPO · FLUTTER · TAURI · ELECTRON · SQLITE / DRIZZLE ORM · UBUNTU LINUX ·
+      AK EMS MOBILE (v1.1.0) · TRUSTCORE (TOP 25 / 125) · UBUNTU PAM + ANDROID AUTH · TYPESCRIPT · RUST · C · JAVA · DART · REACT · NEXT.JS · SOLIDJS · EXPO · FLUTTER · TAURI · ELECTRON · SQLITE / DRIZZLE ORM · UBUNTU LINUX ·
+    </div>
+  </div>
+
+  <section id="projects" class="accordion-section">
+    <div class="sec-bar">
+      <span>01 / Expanding Project Showcase</span>
+      <span>[Additional projects fetched from DB in production]</span>
+    </div>
+
+    <article class="acc-item" data-open="true">
+      <button class="acc-trigger" type="button" aria-expanded="true">
+        <div class="acc-num">01</div>
+        <div class="acc-name">AK EMS Mobile</div>
+        <div class="acc-sub">v1.1.0 · Offline-First Android · 214 Tests</div>
+        <div class="acc-ind">[CLOSE −]</div>
+      </button>
+      <div class="acc-body">
+        <div class="acc-copy">
+          <p>
+            Offline-first Android expense manager built with Expo (SDK 57), React Native, TypeScript, <code>expo-sqlite</code>, <code>drizzle-orm</code>, and <code>zustand</code>. Engineered for deterministic local persistence and compact binary updates.
+          </p>
+          <ul class="acc-points">
+            <li>Multi-wallet balance tracking</li>
+            <li>Bill splitting with SMS alerts</li>
+            <li>Geofenced reminders</li>
+            <li>Compressed WebP receipts</li>
+            <li>Off-screen WebView PDF extraction</li>
+            <li>Per-ABI HDiffPatch (C/JNI bridge)</li>
+          </ul>
+        </div>
+        <div class="acc-schematic">
+          <svg viewBox="0 0 340 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="AK EMS Mobile schematic">
+            <rect x="8" y="14" width="96" height="40" stroke="#11100E" stroke-width="2" fill="#FFFFFF" />
+            <text x="56" y="38" text-anchor="middle" font-family="monospace" font-size="10" fill="#11100E">Expo RN + TS</text>
+            <line x1="104" y1="34" x2="128" y2="34" stroke="#11100E" stroke-width="2" />
+            <rect x="128" y="14" width="96" height="40" stroke="#11100E" stroke-width="2" fill="#CBEF32" />
+            <text x="176" y="38" text-anchor="middle" font-family="monospace" font-size="10" fill="#11100E">SQLite/Drizzle</text>
+            <line x1="224" y1="34" x2="246" y2="34" stroke="#11100E" stroke-width="2" />
+            <rect x="246" y="14" width="86" height="40" stroke="#11100E" stroke-width="2" fill="#FFFFFF" />
+            <text x="289" y="38" text-anchor="middle" font-family="monospace" font-size="10" fill="#11100E">PDF / WebP</text>
+            <rect x="8" y="82" width="324" height="42" stroke="#11100E" stroke-width="2" fill="#11100E" />
+            <text x="170" y="107" text-anchor="middle" font-family="monospace" font-size="10" fill="#CBEF32">C / JNI BRIDGE : PER-ABI HDIFFPATCH DELTA</text>
+          </svg>
+        </div>
+      </div>
+    </article>
+
+    <article class="acc-item" data-open="false">
+      <button class="acc-trigger" type="button" aria-expanded="false">
+        <div class="acc-num">02</div>
+        <div class="acc-name">TrustCore</div>
+        <div class="acc-sub">Local AI Workbench · Top 25 / 125</div>
+        <div class="acc-ind">[OPEN +]</div>
+      </button>
+      <div class="acc-body">
+        <div class="acc-copy">
+          <p>
+            Local, privacy-focused AI inspection workbench built at Build with भारत 4.0 hackathon (KCC Institute of Technology and Management, Oct 2026) with Team BellTech Bunch. Selected in the Top 25 out of 125 teams.
+          </p>
+          <ul class="acc-points">
+            <li>Top 25 / 125 competing teams</li>
+            <li>Local-first privacy boundary</li>
+            <li>Team BellTech Bunch</li>
+            <li>Build with भारत 4.0 (Oct 2026)</li>
+          </ul>
+        </div>
+        <div class="acc-schematic">
+          <svg viewBox="0 0 340 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="TrustCore schematic">
+            <rect x="10" y="14" width="320" height="112" stroke="#11100E" stroke-width="2" stroke-dasharray="6 4" />
+            <rect x="26" y="44" width="84" height="52" stroke="#11100E" stroke-width="2" fill="#FFFFFF" />
+            <text x="68" y="74" text-anchor="middle" font-family="monospace" font-size="10" fill="#11100E">Input</text>
+            <line x1="110" y1="70" x2="132" y2="70" stroke="#11100E" stroke-width="2" />
+            <rect x="132" y="44" width="84" height="52" stroke="#11100E" stroke-width="2" fill="#CBEF32" />
+            <text x="174" y="74" text-anchor="middle" font-family="monospace" font-size="10" fill="#11100E">Inspector</text>
+            <line x1="216" y1="70" x2="238" y2="70" stroke="#11100E" stroke-width="2" />
+            <rect x="238" y="44" width="76" height="52" stroke="#11100E" stroke-width="2" fill="#11100E" />
+            <text x="276" y="74" text-anchor="middle" font-family="monospace" font-size="10" fill="#CBEF32">Audit</text>
+          </svg>
+        </div>
+      </div>
+    </article>
+
+    <article class="acc-item" data-open="false">
+      <button class="acc-trigger" type="button" aria-expanded="false">
+        <div class="acc-num">03</div>
+        <div class="acc-name">Ubuntu PAM + Android Auth</div>
+        <div class="acc-sub">Linux PAM · Daemon · In Progress</div>
+        <div class="acc-ind">[OPEN +]</div>
+      </button>
+      <div class="acc-body">
+        <div class="acc-copy">
+          <p>
+            Custom Linux Pluggable Authentication Module (PAM) and background daemon paired with a companion Android app for biometric <code>sudo</code> and login authentication over LAN or internet with password fallback.
+          </p>
+          <ul class="acc-points">
+            <li>Custom Linux PAM module</li>
+            <li>Background host daemon</li>
+            <li>Companion Android app</li>
+            <li>LAN / Internet + password fallback</li>
+          </ul>
+        </div>
+        <div class="acc-schematic">
+          <svg viewBox="0 0 340 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Ubuntu PAM schematic">
+            <rect x="10" y="16" width="90" height="42" stroke="#11100E" stroke-width="2" fill="#FFFFFF" />
+            <text x="55" y="41" text-anchor="middle" font-family="monospace" font-size="10" fill="#11100E">sudo/login</text>
+            <line x1="100" y1="37" x2="124" y2="37" stroke="#11100E" stroke-width="2" />
+            <rect x="124" y="16" width="92" height="42" stroke="#11100E" stroke-width="2" fill="#CBEF32" />
+            <text x="170" y="41" text-anchor="middle" font-family="monospace" font-size="10" fill="#11100E">PAM Daemon</text>
+            <line x1="216" y1="37" x2="240" y2="37" stroke="#11100E" stroke-width="2" />
+            <rect x="240" y="16" width="90" height="106" stroke="#11100E" stroke-width="2" fill="#11100E" />
+            <text x="285" y="64" text-anchor="middle" font-family="monospace" font-size="10" fill="#CBEF32">Android</text>
+            <text x="285" y="80" text-anchor="middle" font-family="monospace" font-size="9" fill="#F3EEE4">Biometric</text>
+            <rect x="10" y="84" width="206" height="38" stroke="#11100E" stroke-width="2" stroke-dasharray="4 3" />
+            <text x="113" y="107" text-anchor="middle" font-family="monospace" font-size="9" fill="#11100E">PASSWORD FALLBACK</text>
+          </svg>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section id="stack" class="stack-grid">
+    <div class="stack-box">
+      <h2>Languages</h2>
+      <p>Java · JavaScript · TypeScript · C · C++ (foundational) · Dart · Rust</p>
+    </div>
+    <div class="stack-box">
+      <h2>Frameworks &amp; Data</h2>
+      <p>React · Next.js · SolidJS · Node.js · React Native / Expo · Flutter · Electron · Tauri · SQLite / Drizzle ORM</p>
+    </div>
+    <div class="stack-box">
+      <h2>Environment &amp; Degree</h2>
+      <p>Ubuntu Linux · Git · B.Tech CSE (AIML), 3rd Year at KCC ITM (AKTU) · Stats: [Backend Fetch]</p>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <div>ANUBHAV ANAND · OPEN TO INTERNSHIPS</div>
+    <div class="footer-links">
+      <a href="https://github.com/anubhav-anand22" target="_blank" rel="noopener noreferrer">GITHUB: ANUBHAV-ANAND22</a>
+      <span>[EMAIL]</span>
+      <span>[LINKEDIN]</span>
+      <span>[RESUME PDF]</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const btn = document.getElementById('theme-toggle');
+      const saved = localStorage.getItem('portfolio-theme');
+      const initial = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      const apply = (t) => {
+        root.setAttribute('data-theme', t);
+        if (btn) btn.textContent = t === 'dark' ? 'Theme: Dark' : 'Theme: Light';
+      };
+      apply(initial);
+      if (btn) {
+        btn.addEventListener('click', () => {
+          const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          localStorage.setItem('portfolio-theme', next);
+          apply(next);
+        });
+      }
+    })();
+
+    document.querySelectorAll('.acc-trigger').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.acc-item');
+        const isOpen = item.getAttribute('data-open') === 'true';
+        item.setAttribute('data-open', String(!isOpen));
+        btn.setAttribute('aria-expanded', String(!isOpen));
+        const ind = btn.querySelector('.acc-ind');
+        if (ind) ind.textContent = isOpen ? '[OPEN +]' : '[CLOSE −]';
+      });
+    });
+  </script>
+</body>
+</html>

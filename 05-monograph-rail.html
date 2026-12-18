@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anubhav Anand — Architectural Monograph</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --stone: #f6f5f1;
+      --stone-card: #efede6;
+      --ink: #1d1d1b;
+      --ink-muted: #5c5b55;
+      --rule: #dcd9cf;
+      --spot: #244a75;
+      --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+      --card-bg: #ffffff;
+      --plate-bg: #ffffff;
+    }
+
+    html[data-theme="dark"] {
+      --stone: #181816;
+      --stone-card: #22221f;
+      --ink: #efede6;
+      --ink-muted: #a6a49c;
+      --rule: #34342f;
+      --spot: #7aa7e0;
+      --card-bg: #22221f;
+      --plate-bg: #f6f5f1;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background: var(--stone);
+      color: var(--ink);
+      font-size: 16px;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .layout {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 4rem;
+      padding: 3.5rem 2rem 6rem;
+    }
+
+    /* Sticky Left Rail */
+    .rail {
+      position: sticky;
+      top: 3.5rem;
+      height: fit-content;
+      border-right: 1px solid var(--rule);
+      padding-right: 2rem;
+    }
+
+    .rail-name {
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.25rem;
+    }
+
+    .rail-role {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      margin-bottom: 2.5rem;
+    }
+
+    .rail-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 3rem;
+    }
+
+    .rail-nav a {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      transition: color 150ms ease;
+    }
+
+    .rail-nav a:hover {
+      color: var(--spot);
+    }
+
+    .rail-nav span {
+      font-size: 0.7rem;
+      color: var(--spot);
+    }
+
+    .rail-meta {
+      border-top: 1px solid var(--rule);
+      padding-top: 1.25rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    /* Main Gallery */
+    .content {
+      max-width: 780px;
+    }
+
+    .hero {
+      padding-bottom: 4.5rem;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 4.5rem;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--spot);
+      margin-bottom: 1.25rem;
+      display: block;
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 4.5vw, 3.6rem);
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero p {
+      color: var(--ink-muted);
+      font-size: 1.06rem;
+      max-width: 60ch;
+    }
+
+    .section {
+      padding-bottom: 4.5rem;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 4.5rem;
+    }
+
+    .section:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin-bottom: 2.5rem;
+      display: block;
+    }
+
+    /* Monograph Project Entry */
+    .plate {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 2.25rem;
+      margin-bottom: 3.75rem;
+      align-items: start;
+    }
+
+    .plate:last-of-type {
+      margin-bottom: 2rem;
+    }
+
+    .diagram-box {
+      border: 1px solid var(--rule);
+      background: var(--plate-bg);
+      padding: 1rem;
+    }
+
+    .diagram-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .diagram-caption {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--ink-muted);
+      margin-top: 0.65rem;
+      border-top: 1px solid var(--rule);
+      padding-top: 0.45rem;
+    }
+
+    .plate-meta {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--spot);
+      margin-bottom: 0.4rem;
+    }
+
+    .plate h2 {
+      font-size: 1.4rem;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      margin-bottom: 0.75rem;
+    }
+
+    .plate p {
+      color: var(--ink-muted);
+      font-size: 0.96rem;
+      margin-bottom: 1rem;
+    }
+
+    .plate-tags {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 0.9rem;
+    }
+
+    .db-note {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      padding: 0.9rem 1.1rem;
+      background: var(--stone-card);
+      border-left: 2px solid var(--spot);
+    }
+
+    /* Stack Grid */
+    .stack-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem 3rem;
+    }
+
+    .stack-group h3 {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--spot);
+      margin-bottom: 0.6rem;
+    }
+
+    .stack-group p {
+      color: var(--ink-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+    }
+
+    .contact-card {
+      border: 1px solid var(--rule);
+      padding: 1rem 1.15rem;
+      background: var(--card-bg);
+      display: flex;
+      justify-content: space-between;
+      transition: border-color 150ms ease;
+    }
+
+    .theme-toggle {
+      margin-top: 1.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      background: var(--stone-card);
+      color: var(--ink);
+      border: 1px solid var(--rule);
+      padding: 0.4rem 0.75rem;
+      cursor: pointer;
+      width: fit-content;
+    }
+
+    a.contact-card:hover {
+      border-color: var(--spot);
+    }
+
+    .muted-card {
+      background: var(--stone-card);
+      color: var(--ink-muted);
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+        padding: 2rem 1.25rem 4rem;
+      }
+      .rail {
+        position: static;
+        border-right: none;
+        border-bottom: 1px solid var(--rule);
+        padding-right: 0;
+        padding-bottom: 1.5rem;
+      }
+      .rail-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        margin-bottom: 1.25rem;
+      }
+      .plate, .stack-grid, .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="rail">
+      <div class="rail-name">Anubhav Anand</div>
+      <div class="rail-role">Systems · Mobile · Full-Stack</div>
+
+      <nav class="rail-nav" aria-label="Monograph sections">
+        <a href="#overview"><span>01</span> Overview</a>
+        <a href="#systems"><span>02</span> Selected Systems</a>
+        <a href="#capabilities"><span>03</span> Capabilities</a>
+        <a href="#contact"><span>04</span> Contact &amp; Links</a>
+      </nav>
+
+      <div class="rail-meta">
+        <div>Noida / Greater Noida, IN</div>
+        <div>B.Tech CSE (AIML), 3rd Yr</div>
+        <div>KCC ITM · AKTU</div>
+        <div>Stats: [Backend Fetch]</div>
+      </div>
+      <button class="theme-toggle" id="theme-toggle" type="button">Theme: Light</button>
+    </aside>
+
+    <main class="content">
+      <section id="overview" class="hero">
+        <span class="eyebrow">Monograph 05 // Engineering Portfolio</span>
+        <h1>Building reliable offline mobile apps, full-stack software, and Linux system tools.</h1>
+        <p>
+          I am a 3rd-year B.Tech Computer Science &amp; Engineering (AIML) student at KCC Institute of Technology and Management, Greater Noida. My focus is practical systems, mobile, and full-stack engineering—seeking internships where clean architecture and local-first reliability matter.
+        </p>
+      </section>
+
+      <section id="systems" class="section">
+        <span class="section-label">02 / Selected Systems</span>
+
+        <article class="plate">
+          <div class="diagram-box">
+            <svg viewBox="0 0 220 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="AK EMS Mobile architecture schematic">
+              <rect x="10" y="14" width="90" height="36" stroke="#1d1d1b" stroke-width="1.2" />
+              <text x="55" y="36" text-anchor="middle" font-family="monospace" font-size="9" fill="#1d1d1b">Expo RN UI</text>
+              <line x1="100" y1="32" x2="124" y2="32" stroke="#244a75" stroke-width="1.2" />
+              <rect x="124" y="14" width="86" height="36" stroke="#1d1d1b" stroke-width="1.2" />
+              <text x="167" y="36" text-anchor="middle" font-family="monospace" font-size="9" fill="#1d1d1b">SQLite/Drizzle</text>
+              <line x1="55" y1="50" x2="55" y2="82" stroke="#244a75" stroke-width="1.2" />
+              <rect x="10" y="82" width="200" height="42" stroke="#244a75" stroke-width="1.2" fill="#f6f5f1" />
+              <text x="110" y="102" text-anchor="middle" font-family="monospace" font-size="9" fill="#244a75">C / JNI Bridge</text>
+              <text x="110" y="115" text-anchor="middle" font-family="monospace" font-size="8" fill="#5c5b55">Per-ABI HDiffPatch</text>
+            </svg>
+            <div class="diagram-caption">Fig 1.1 — Local persistence &amp; JNI delta patcher</div>
+          </div>
+          <div>
+            <div class="plate-meta">v1.1.0 · 214 PASSING TESTS</div>
+            <h2>AK EMS Mobile</h2>
+            <p>
+              Offline-first Android expense manager built with Expo (SDK 57), React Native, TypeScript, <code>expo-sqlite</code>, <code>drizzle-orm</code>, and <code>zustand</code>. Includes multi-wallet balance tracking, SMS bill splitting, geofenced reminders, compressed WebP receipt attachments, off-screen WebView PDF table extraction, and on-device per-ABI <code>HDiffPatch</code> delta updates.
+            </p>
+            <div class="plate-tags">
+              <span>React Native</span>
+              <span>TypeScript</span>
+              <span>SQLite / Drizzle</span>
+              <span>C / JNI</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="plate">
+          <div class="diagram-box">
+            <svg viewBox="0 0 220 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="TrustCore local AI workbench schematic">
+              <rect x="14" y="20" width="192" height="100" stroke="#1d1d1b" stroke-width="1.2" stroke-dasharray="4 3" />
+              <text x="110" y="38" text-anchor="middle" font-family="monospace" font-size="8" fill="#5c5b55">LOCAL EXECUTION BOUNDARY</text>
+              <rect x="30" y="52" width="70" height="44" stroke="#244a75" stroke-width="1.2" fill="#f6f5f1" />
+              <text x="65" y="77" text-anchor="middle" font-family="monospace" font-size="9" fill="#244a75">Input</text>
+              <line x1="100" y1="74" x2="120" y2="74" stroke="#1d1d1b" stroke-width="1.2" />
+              <rect x="120" y="52" width="70" height="44" stroke="#244a75" stroke-width="1.2" fill="#f6f5f1" />
+              <text x="155" y="77" text-anchor="middle" font-family="monospace" font-size="9" fill="#244a75">Inspect</text>
+            </svg>
+            <div class="diagram-caption">Fig 2.1 — Local-first inspection boundary</div>
+          </div>
+          <div>
+            <div class="plate-meta">BUILD WITH भारत 4.0 · TOP 25 / 125</div>
+            <h2>TrustCore</h2>
+            <p>
+              Local, privacy-focused AI inspection workbench built at the Build with भारत 4.0 hackathon at KCC Institute of Technology and Management (Oct 2026) with Team BellTech Bunch. Selected in the Top 25 out of 125 competing teams.
+            </p>
+            <div class="plate-tags">
+              <span>Local AI</span>
+              <span>Privacy-First</span>
+              <span>Team BellTech Bunch</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="plate">
+          <div class="diagram-box">
+            <svg viewBox="0 0 220 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Ubuntu PAM and Android Biometric Auth schematic">
+              <rect x="14" y="20" width="84" height="44" stroke="#1d1d1b" stroke-width="1.2" />
+              <text x="56" y="45" text-anchor="middle" font-family="monospace" font-size="9" fill="#1d1d1b">Ubuntu PAM</text>
+              <rect x="14" y="80" width="84" height="38" stroke="#1d1d1b" stroke-width="1.2" stroke-dasharray="3 2" />
+              <text x="56" y="102" text-anchor="middle" font-family="monospace" font-size="8" fill="#5c5b55">PW Fallback</text>
+              <line x1="98" y1="42" x2="128" y2="42" stroke="#244a75" stroke-width="1.2" />
+              <line x1="56" y1="64" x2="56" y2="80" stroke="#1d1d1b" stroke-width="1.2" />
+              <rect x="128" y="20" width="78" height="98" stroke="#244a75" stroke-width="1.2" fill="#f6f5f1" />
+              <text x="167" y="64" text-anchor="middle" font-family="monospace" font-size="9" fill="#244a75">Android</text>
+              <text x="167" y="78" text-anchor="middle" font-family="monospace" font-size="8" fill="#5c5b55">Biometric</text>
+            </svg>
+            <div class="diagram-caption">Fig 3.1 — PAM daemon &amp; Android auth loop</div>
+          </div>
+          <div>
+            <div class="plate-meta">LINUX SYSTEMS · IN PROGRESS</div>
+            <h2>Ubuntu PAM + Android Biometric Auth</h2>
+            <p>
+              Custom Linux Pluggable Authentication Module and background daemon paired with a companion Android application for biometric <code>sudo</code> and login authentication over LAN or internet, retaining deterministic password fallback.
+            </p>
+            <div class="plate-tags">
+              <span>Linux PAM</span>
+              <span>Daemon</span>
+              <span>Android</span>
+              <span>Ubuntu</span>
+            </div>
+          </div>
+        </article>
+
+        <div class="db-note">
+          Additional projects and live repository metrics will be loaded dynamically from the backend database in production.
+        </div>
+      </section>
+
+      <section id="capabilities" class="section">
+        <span class="section-label">03 / Capabilities &amp; Stack</span>
+        <div class="stack-grid">
+          <div class="stack-group">
+            <h3>Languages</h3>
+            <p>Java, JavaScript, TypeScript, C, C++ (foundational), Dart, Rust</p>
+          </div>
+          <div class="stack-group">
+            <h3>Web &amp; Backend</h3>
+            <p>React, Next.js, SolidJS, Node.js, SQLite / Drizzle ORM</p>
+          </div>
+          <div class="stack-group">
+            <h3>Mobile &amp; Desktop</h3>
+            <p>React Native / Expo, Flutter, Electron, Tauri</p>
+          </div>
+          <div class="stack-group">
+            <h3>Environment &amp; Metrics</h3>
+            <p>Ubuntu Linux, Git · Live DSA/GitHub stats [Backend Slot]</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="section">
+        <span class="section-label">04 / Contact &amp; Links</span>
+        <div class="contact-grid">
+          <a class="contact-card" href="https://github.com/anubhav-anand22" target="_blank" rel="noopener noreferrer">
+            <span>GitHub</span>
+            <span>anubhav-anand22 -&gt;</span>
+          </a>
+          <div class="contact-card muted-card">
+            <span>Email</span>
+            <span>[Email Placeholder]</span>
+          </div>
+          <div class="contact-card muted-card">
+            <span>LinkedIn</span>
+            <span>[LinkedIn Placeholder]</span>
+          </div>
+          <div class="contact-card muted-card">
+            <span>Resume</span>
+            <span>[PDF Placeholder]</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const btn = document.getElementById('theme-toggle');
+      const saved = localStorage.getItem('portfolio-theme');
+      const initial = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      const apply = (t) => {
+        root.setAttribute('data-theme', t);
+        if (btn) btn.textContent = t === 'dark' ? 'Theme: Dark' : 'Theme: Light';
+      };
+      apply(initial);
+      if (btn) {
+        btn.addEventListener('click', () => {
+          const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          localStorage.setItem('portfolio-theme', next);
+          apply(next);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

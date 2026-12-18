@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anubhav Anand — Engineering Manual &amp; Release Log</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f2f4f7;
+      --surface: #ffffff;
+      --surface-muted: #e9edf2;
+      --ink: #18202c;
+      --ink-muted: #556275;
+      --hairline: #d3dae3;
+      --accent: #244f7a;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #14171c;
+      --surface: #1b2028;
+      --surface-muted: #222832;
+      --ink: #e7ecf2;
+      --ink-muted: #98a4b3;
+      --hairline: #2e3643;
+      --accent: #6ea8e5;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .manual {
+      max-width: 980px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+    }
+
+    /* Header Bar */
+    .manual-head {
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid var(--hairline);
+      background: var(--surface-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+    }
+
+    .manual-path {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .manual-nav {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .theme-toggle {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--hairline);
+      padding: 0.25rem 0.65rem;
+      cursor: pointer;
+    }
+
+    .manual-nav a {
+      color: var(--ink-muted);
+    }
+
+    .manual-nav a:hover {
+      color: var(--ink);
+    }
+
+    /* Summary Block */
+    .summary-block {
+      padding: 2.25rem 1.5rem;
+      border-bottom: 1px solid var(--hairline);
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 2rem;
+    }
+
+    h1 {
+      font-size: 2.1rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .bio {
+      color: var(--ink-muted);
+      max-width: 58ch;
+    }
+
+    .kv-panel {
+      border: 1px solid var(--hairline);
+      background: var(--bg);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+    }
+
+    .kv-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.55rem 0.85rem;
+      border-bottom: 1px solid var(--hairline);
+      gap: 1rem;
+    }
+
+    .kv-row:last-child {
+      border-bottom: none;
+    }
+
+    .kv-k {
+      color: var(--ink-muted);
+    }
+
+    .kv-v {
+      color: var(--ink);
+      text-align: right;
+    }
+
+    /* Section */
+    .section {
+      padding: 1.75rem 1.5rem;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .section:last-child {
+      border-bottom: none;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 1.25rem;
+      font-family: var(--font-mono);
+    }
+
+    .section-head h2 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+    }
+
+    .section-head span {
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+    }
+
+    /* Release Log Timeline */
+    .log-list {
+      border-left: 1px solid var(--hairline);
+      margin-left: 0.5rem;
+      padding-left: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    .log-entry {
+      position: relative;
+    }
+
+    .log-entry::before {
+      content: "";
+      position: absolute;
+      left: -1.82rem;
+      top: 0.42rem;
+      width: 9px;
+      height: 9px;
+      background: var(--surface);
+      border: 2px solid var(--accent);
+    }
+
+    .log-top {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .tag-id {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .tag-cat {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 0.1rem 0.45rem;
+      background: var(--surface-muted);
+      border: 1px solid var(--hairline);
+      color: var(--ink);
+    }
+
+    .log-title {
+      font-size: 1.15rem;
+      font-weight: 600;
+    }
+
+    .log-version {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      margin-left: auto;
+    }
+
+    .log-desc {
+      color: var(--ink-muted);
+      max-width: 68ch;
+      margin-bottom: 0.75rem;
+      font-size: 0.94rem;
+    }
+
+    .log-specs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.5rem 1rem;
+      background: var(--bg);
+      border: 1px solid var(--hairline);
+      padding: 0.75rem 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+    }
+
+    .log-specs div {
+      color: var(--ink-muted);
+    }
+
+    .log-specs strong {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    /* Dense Metadata Rows */
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    .spec-table tr {
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .spec-table tr:last-child {
+      border-bottom: none;
+    }
+
+    .spec-table th {
+      text-align: left;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      padding: 0.65rem 1rem 0.65rem 0;
+      width: 180px;
+      vertical-align: top;
+    }
+
+    .spec-table td {
+      padding: 0.65rem 0;
+      color: var(--ink);
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 760px) {
+      body { padding: 1rem 0.75rem 3rem; }
+      .summary-block { grid-template-columns: 1fr; padding: 1.5rem 1.15rem; }
+      .section { padding: 1.35rem 1.15rem; }
+      .log-version { margin-left: 0; }
+      .spec-table th { width: 105px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="manual">
+    <header class="manual-head">
+      <div class="manual-path">~/anubhav-anand/manual.md</div>
+      <nav class="manual-nav" aria-label="Manual sections">
+        <a href="#releases">releases</a>
+        <a href="#environment">environment</a>
+        <a href="#endpoints">links</a>
+        <button class="theme-toggle" id="theme-toggle" type="button">theme: light</button>
+      </nav>
+    </header>
+
+    <section class="summary-block">
+      <div>
+        <div class="subtitle">SYSTEMS, MOBILE &amp; FULL-STACK DEVELOPER</div>
+        <h1>Anubhav Anand</h1>
+        <p class="bio">
+          3rd-year B.Tech CSE (AIML) undergraduate at KCC Institute of Technology and Management, Greater Noida (AKTU). Focused on building reliable offline-first mobile apps, full-stack web software, and Linux system utilities.
+        </p>
+      </div>
+      <div class="kv-panel">
+        <div class="kv-row"><span class="kv-k">LOCATION</span><span class="kv-v">Noida / Greater Noida, IN</span></div>
+        <div class="kv-row"><span class="kv-k">GOAL</span><span class="kv-v">SWE / Systems / Mobile Intern</span></div>
+        <div class="kv-row"><span class="kv-k">OS</span><span class="kv-v">Ubuntu Linux</span></div>
+        <div class="kv-row"><span class="kv-k">LIVE_STATS</span><span class="kv-v">[Backend Fetch Slot]</span></div>
+      </div>
+    </section>
+
+    <section id="releases" class="section">
+      <div class="section-head">
+        <h2>Release Log &amp; Active Systems</h2>
+        <span>[DB-backed feed ready]</span>
+      </div>
+
+      <div class="log-list">
+        <article class="log-entry">
+          <div class="log-top">
+            <span class="tag-id">[01]</span>
+            <span class="tag-cat">MOBILE</span>
+            <h3 class="log-title">AK EMS Mobile</h3>
+            <span class="log-version">v1.1.0 · 214 passing tests</span>
+          </div>
+          <p class="log-desc">
+            Offline-first Android expense manager built with Expo (SDK 57), React Native, TypeScript, <code>expo-sqlite</code>, <code>drizzle-orm</code>, and <code>zustand</code>.
+          </p>
+          <div class="log-specs">
+            <div><strong>Features:</strong> Multi-wallet balances, SMS bill splits, geofenced reminders</div>
+            <div><strong>Media/Docs:</strong> Compressed WebP receipts, off-screen WebView PDF table extraction</div>
+            <div><strong>Updates:</strong> On-device per-ABI HDiffPatch delta patching via C/JNI bridge</div>
+          </div>
+        </article>
+
+        <article class="log-entry">
+          <div class="log-top">
+            <span class="tag-id">[02]</span>
+            <span class="tag-cat">LOCAL-AI</span>
+            <h3 class="log-title">TrustCore</h3>
+            <span class="log-version">Oct 2026 · Top 25 / 125</span>
+          </div>
+          <p class="log-desc">
+            Local, privacy-focused AI inspection workbench built at Build with भारत 4.0 hackathon (KCC Institute of Technology and Management) with Team BellTech Bunch.
+          </p>
+          <div class="log-specs">
+            <div><strong>Scope:</strong> Local-first inspection workflows</div>
+            <div><strong>Event:</strong> Build with भारत 4.0 (Oct 2026)</div>
+            <div><strong>Result:</strong> Selected in Top 25 out of 125 teams</div>
+          </div>
+        </article>
+
+        <article class="log-entry">
+          <div class="log-top">
+            <span class="tag-id">[03]</span>
+            <span class="tag-cat">LINUX</span>
+            <h3 class="log-title">Ubuntu PAM + Android Biometric Auth</h3>
+            <span class="log-version">status: in-progress</span>
+          </div>
+          <p class="log-desc">
+            Custom Linux Pluggable Authentication Module and background daemon paired with a companion Android app for biometric <code>sudo</code> and login authentication over LAN or internet, with password fallback.
+          </p>
+          <div class="log-specs">
+            <div><strong>Host:</strong> Custom Linux PAM module + background daemon</div>
+            <div><strong>Client:</strong> Companion Android biometric app</div>
+            <div><strong>Transport:</strong> LAN / Internet with password fallback</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="environment" class="section">
+      <div class="section-head">
+        <h2>Environment &amp; Toolchain</h2>
+        <span>Verified Stack</span>
+      </div>
+      <table class="spec-table">
+        <tr>
+          <th>Languages</th>
+          <td>Java, JavaScript, TypeScript, C, C++ (foundational), Dart, Rust</td>
+        </tr>
+        <tr>
+          <th>Web &amp; Backend</th>
+          <td>React, Next.js, SolidJS, Node.js, SQLite / Drizzle ORM</td>
+        </tr>
+        <tr>
+          <th>Mobile &amp; Desktop</th>
+          <td>React Native / Expo, Flutter, Electron, Tauri</td>
+        </tr>
+        <tr>
+          <th>Systems &amp; Tooling</th>
+          <td>Ubuntu Linux, Git, C/JNI native bridges, Linux PAM</td>
+        </tr>
+        <tr>
+          <th>Education</th>
+          <td>B.Tech CSE (AIML), 3rd Year — KCC Institute of Technology and Management (AKTU)</td>
+        </tr>
+        <tr>
+          <th>Dynamic Metrics</th>
+          <td>[GitHub &amp; DSA stats fetched from backend at runtime]</td>
+        </tr>
+      </table>
+    </section>
+
+    <footer id="endpoints" class="section">
+      <div class="footer-row">
+        <div>ANUBHAV ANAND · GREATER NOIDA</div>
+        <div class="footer-links">
+          <a href="https://github.com/anubhav-anand22" target="_blank" rel="noopener noreferrer">github.com/anubhav-anand22</a>
+          <span>[email-slot]</span>
+          <span>[linkedin-slot]</span>
+          <span>[resume-pdf-slot]</span>
+        </div>
+      </div>
+    </footer>
+  </main>
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const btn = document.getElementById('theme-toggle');
+      const saved = localStorage.getItem('portfolio-theme');
+      const initial = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      const apply = (t) => {
+        root.setAttribute('data-theme', t);
+        if (btn) btn.textContent = t === 'dark' ? 'theme: dark' : 'theme: light';
+      };
+      apply(initial);
+      if (btn) {
+        btn.addEventListener('click', () => {
+          const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          localStorage.setItem('portfolio-theme', next);
+          apply(next);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

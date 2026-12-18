@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anubhav Anand — Systems, Mobile &amp; Full-Stack Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #f7f6f2;
+      --ink: #121211;
+      --ink-muted: #52514d;
+      --rule: #121211;
+      --rule-light: #d6d4cc;
+      --accent: #c83e21;
+      --surface-hover: #efede6;
+      --font-display: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --drawer-bg: #ffffff;
+    }
+
+    html[data-theme="dark"] {
+      --paper: #161614;
+      --ink: #efede6;
+      --ink-muted: #a6a39a;
+      --rule: #44433e;
+      --rule-light: #2c2b28;
+      --accent: #e85d3f;
+      --surface-hover: #21201d;
+      --drawer-bg: #1c1b18;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      border-radius: 0;
+    }
+
+    html {
+      font-size: 16px;
+      background: var(--paper);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      font-family: var(--font-display);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .sheet {
+      max-width: 1320px;
+      margin: 0 auto;
+      border-left: 1px solid var(--rule);
+      border-right: 1px solid var(--rule);
+      background: var(--paper);
+    }
+
+    /* Top Metadata Strip */
+    .topbar {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      border-bottom: 1px solid var(--rule);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .topbar-cell {
+      padding: 0.75rem 1rem;
+      border-right: 1px solid var(--rule-light);
+    }
+
+    .topbar-cell:last-child {
+      border-right: none;
+    }
+
+    .col-3 { grid-column: span 3; }
+    .col-4 { grid-column: span 4; }
+    .col-5 { grid-column: span 5; }
+    .col-6 { grid-column: span 6; }
+    .col-8 { grid-column: span 8; }
+    .col-9 { grid-column: span 9; }
+    .col-12 { grid-column: span 12; }
+
+    .topbar nav {
+      display: flex;
+      gap: 1.25rem;
+      justify-content: flex-end;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .theme-toggle {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--rule);
+      padding: 0.25rem 0.6rem;
+      cursor: pointer;
+    }
+
+    .theme-toggle:hover {
+      background: var(--surface-hover);
+    }
+
+    .topbar nav a {
+      transition: color 140ms ease;
+    }
+
+    .topbar nav a:hover {
+      color: var(--accent);
+    }
+
+    /* Hero Grid */
+    .hero {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .hero-title-block {
+      grid-column: span 8;
+      padding: 3.5rem 1.5rem 3rem;
+      border-right: 1px solid var(--rule);
+    }
+
+    .doc-label {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 1.25rem;
+      display: block;
+    }
+
+    h1 {
+      font-size: clamp(2.75rem, 5.5vw, 4.75rem);
+      font-weight: 700;
+      line-height: 0.96;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-lead {
+      font-size: 1.125rem;
+      max-width: 58ch;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+
+    .hero-spec-block {
+      grid-column: span 4;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .spec-row {
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--rule-light);
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .spec-row:last-child {
+      border-bottom: none;
+    }
+
+    .spec-key {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+    }
+
+    .spec-val {
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    /* Section Header Bar */
+    .section-bar {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      border-bottom: 1px solid var(--rule);
+      background: var(--surface-hover);
+    }
+
+    .section-bar-title {
+      grid-column: span 8;
+      padding: 0.85rem 1.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border-right: 1px solid var(--rule);
+    }
+
+    .section-bar-meta {
+      grid-column: span 4;
+      padding: 0.85rem 1.25rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Archival Index Table */
+    .project-table-head {
+      display: grid;
+      grid-template-columns: 72px 2fr 1.2fr 1.4fr 110px;
+      border-bottom: 1px solid var(--rule);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+
+    .project-table-head > div {
+      padding: 0.65rem 1rem;
+      border-right: 1px solid var(--rule-light);
+    }
+
+    .project-table-head > div:last-child {
+      border-right: none;
+    }
+
+    .project-item {
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .project-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: inherit;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 72px 2fr 1.2fr 1.4fr 110px;
+      transition: background-color 140ms ease;
+    }
+
+    .project-trigger:hover {
+      background: var(--surface-hover);
+    }
+
+    .project-trigger > div {
+      padding: 1.25rem 1rem;
+      border-right: 1px solid var(--rule-light);
+      display: flex;
+      align-items: center;
+    }
+
+    .project-trigger > div:last-child {
+      border-right: none;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+    }
+
+    .cell-id {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+    }
+
+    .cell-name {
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .cell-domain, .cell-stack {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    .status-tag {
+      display: inline-block;
+      padding: 0.15rem 0.45rem;
+      border: 1px solid var(--rule);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+    }
+
+    .status-tag.wip {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .project-drawer {
+      display: none;
+      grid-template-columns: repeat(12, 1fr);
+      border-top: 1px solid var(--rule-light);
+      background: var(--drawer-bg);
+    }
+
+    .project-item[data-open="true"] .project-drawer {
+      display: grid;
+    }
+
+    .drawer-col-main {
+      grid-column: span 8;
+      padding: 1.5rem;
+      border-right: 1px solid var(--rule-light);
+    }
+
+    .drawer-col-main p {
+      max-width: 64ch;
+      color: var(--ink-muted);
+      margin-bottom: 1rem;
+      font-size: 0.98rem;
+    }
+
+    .drawer-highlights {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.5rem 1.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+    }
+
+    .drawer-highlights li::before {
+      content: "— ";
+      color: var(--accent);
+    }
+
+    .drawer-col-side {
+      grid-column: span 4;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+    }
+
+    .stack-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .stack-chip {
+      border: 1px solid var(--rule-light);
+      padding: 0.2rem 0.5rem;
+      background: var(--paper);
+    }
+
+    /* Dynamic Backend Slot Notice */
+    .dynamic-row {
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid var(--rule);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    /* Skills & Stack Matrix */
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .matrix-cell {
+      grid-column: span 4;
+      padding: 1.5rem;
+      border-right: 1px solid var(--rule);
+    }
+
+    .matrix-cell:last-child {
+      border-right: none;
+    }
+
+    .matrix-cell h2 {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .matrix-list {
+      list-style: none;
+      font-size: 0.95rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .matrix-list li {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--rule-light);
+      padding-bottom: 0.35rem;
+    }
+
+    .matrix-list li span:last-child {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+    }
+
+    /* Footer / Contact */
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+    }
+
+    .footer-col {
+      grid-column: span 6;
+      padding: 1.5rem;
+      border-right: 1px solid var(--rule);
+    }
+
+    .footer-col:last-child {
+      border-right: none;
+    }
+
+    .contact-links {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+    }
+
+    .contact-item {
+      border: 1px solid var(--rule-light);
+      padding: 0.75rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      transition: border-color 140ms ease, background-color 140ms ease;
+    }
+
+    a.contact-item:hover {
+      border-color: var(--rule);
+      background: var(--surface-hover);
+    }
+
+    .placeholder-slot {
+      color: var(--ink-muted);
+      border-style: dashed;
+    }
+
+    @media (max-width: 900px) {
+      .topbar-cell { grid-column: span 6; border-bottom: 1px solid var(--rule-light); }
+      .hero-title-block, .hero-spec-block, .section-bar-title, .section-bar-meta,
+      .drawer-col-main, .drawer-col-side, .matrix-cell, .footer-col {
+        grid-column: span 12;
+        border-right: none;
+        border-bottom: 1px solid var(--rule);
+      }
+      .project-table-head { display: none; }
+      .project-trigger {
+        grid-template-columns: 56px 1fr auto;
+      }
+      .project-trigger .cell-domain, .project-trigger .cell-stack {
+        display: none;
+      }
+      .drawer-highlights { grid-template-columns: 1fr; }
+      .contact-links { grid-template-columns: 1fr; }
+      .topbar nav { justify-content: flex-start; gap: 0.9rem; }
+      .hero-title-block { padding: 2.25rem 1.25rem; }
+      .theme-toggle { min-height: 36px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <header class="topbar">
+      <div class="topbar-cell col-4">DOC // ANUBHAV-ANAND-SPEC-01</div>
+      <div class="topbar-cell col-4">NOIDA / GREATER NOIDA, IN</div>
+      <div class="topbar-cell col-4">
+        <nav aria-label="Primary">
+          <a href="#projects">Index</a>
+          <a href="#stack">Stack</a>
+          <a href="#contact">Contact</a>
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle color theme">Theme: Light</button>
+        </nav>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-title-block">
+        <span class="doc-label">Systems, Mobile &amp; Full-Stack Engineer</span>
+        <h1>Anubhav<br />Anand</h1>
+        <p class="hero-lead">
+          3rd-year B.Tech student in Computer Science &amp; Engineering (AIML) at KCC Institute of Technology and Management (AKTU). I build offline-first mobile applications, full-stack web services, and low-level Linux system tooling.
+        </p>
+      </div>
+      <div class="hero-spec-block">
+        <div class="spec-row">
+          <span class="spec-key">Target Roles</span>
+          <span class="spec-val">Software Engineering, Systems, Mobile &amp; Full-Stack Internships</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key">Degree Track</span>
+          <span class="spec-val">B.Tech CSE (AIML) — 3rd Year, AKTU</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key">Primary Environment</span>
+          <span class="spec-val">Ubuntu Linux / Android / TypeScript / Rust / C</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key">Live Metrics (Backend Slot)</span>
+          <span class="spec-val" style="font-family: var(--font-mono); font-size: 0.82rem; color: var(--ink-muted);">GitHub &amp; DSA stats [fetched at runtime]</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="section-bar">
+        <div class="section-bar-title">01 / Selected Engineering Index</div>
+        <div class="section-bar-meta">
+          <span>Click any row to inspect architecture</span>
+          <span>3 Entries</span>
+        </div>
+      </div>
+
+      <div class="project-table-head" role="presentation">
+        <div>Ref</div>
+        <div>Project</div>
+        <div>Domain</div>
+        <div>Core Stack</div>
+        <div>Status</div>
+      </div>
+
+      <div class="project-item" data-open="true">
+        <button class="project-trigger" type="button" aria-expanded="true">
+          <div class="cell-id">01</div>
+          <div class="cell-name">AK EMS Mobile (v1.1.0)</div>
+          <div class="cell-domain">Offline-First Android</div>
+          <div class="cell-stack">Expo SDK 57, RN, SQLite, C/JNI</div>
+          <div><span class="status-tag">Shipped</span><span>[−]</span></div>
+        </button>
+        <div class="project-drawer">
+          <div class="drawer-col-main">
+            <p>
+              Offline-first Android expense manager engineered for deterministic local persistence and compact over-the-air binary patching. Built with Expo (SDK 57), React Native, TypeScript, <code>expo-sqlite</code>, <code>drizzle-orm</code>, and <code>zustand</code>.
+            </p>
+            <ul class="drawer-highlights">
+              <li>Multi-wallet balance ledger</li>
+              <li>Bill splitting with SMS alerts</li>
+              <li>Geofenced payment reminders</li>
+              <li>Compressed WebP receipt storage</li>
+              <li>Off-screen WebView PDF extraction</li>
+              <li>Per-ABI HDiffPatch delta updates (C/JNI)</li>
+            </ul>
+          </div>
+          <div class="drawer-col-side">
+            <div>
+              <div class="spec-key">Verification</div>
+              <div>214 passing unit tests</div>
+            </div>
+            <div>
+              <div class="spec-key">Stack</div>
+              <div class="stack-list">
+                <span class="stack-chip">React Native</span>
+                <span class="stack-chip">Expo SDK 57</span>
+                <span class="stack-chip">TypeScript</span>
+                <span class="stack-chip">Drizzle ORM</span>
+                <span class="stack-chip">SQLite</span>
+                <span class="stack-chip">Zustand</span>
+                <span class="stack-chip">C / JNI</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-item" data-open="false">
+        <button class="project-trigger" type="button" aria-expanded="false">
+          <div class="cell-id">02</div>
+          <div class="cell-name">TrustCore</div>
+          <div class="cell-domain">Local AI Workbench</div>
+          <div class="cell-stack">Local Inspection / Privacy-First</div>
+          <div><span class="status-tag">Top 25</span><span>[+]</span></div>
+        </button>
+        <div class="project-drawer">
+          <div class="drawer-col-main">
+            <p>
+              Local, privacy-focused AI inspection workbench built during the Build with भारत 4.0 hackathon at KCC Institute of Technology and Management (Oct 2026) with Team BellTech Bunch.
+            </p>
+            <ul class="drawer-highlights">
+              <li>Selected Top 25 out of 125 teams</li>
+              <li>Local-first execution model</li>
+              <li>Built under 24h hackathon constraints</li>
+              <li>Team BellTech Bunch</li>
+            </ul>
+          </div>
+          <div class="drawer-col-side">
+            <div>
+              <div class="spec-key">Event</div>
+              <div>Build with भारत 4.0 (Oct 2026)</div>
+            </div>
+            <div>
+              <div class="spec-key">Recognition</div>
+              <div>Top 25 / 125 Teams</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-item" data-open="false">
+        <button class="project-trigger" type="button" aria-expanded="false">
+          <div class="cell-id">03</div>
+          <div class="cell-name">Ubuntu PAM + Android Biometric Auth</div>
+          <div class="cell-domain">Linux Systems &amp; Mobile</div>
+          <div class="cell-stack">Linux PAM, Daemon, Android</div>
+          <div><span class="status-tag wip">Active</span><span>[+]</span></div>
+        </button>
+        <div class="project-drawer">
+          <div class="drawer-col-main">
+            <p>
+              Custom Linux Pluggable Authentication Module (PAM) and background daemon paired with a companion Android application to authorize <code>sudo</code> prompts and desktop logins via phone biometrics.
+            </p>
+            <ul class="drawer-highlights">
+              <li>Works over LAN or internet</li>
+              <li>Deterministic password fallback</li>
+              <li>Custom PAM shared library + daemon</li>
+              <li>Companion Android biometric prompt</li>
+            </ul>
+          </div>
+          <div class="drawer-col-side">
+            <div>
+              <div class="spec-key">Status</div>
+              <div>In Progress</div>
+            </div>
+            <div>
+              <div class="spec-key">Components</div>
+              <div class="stack-list">
+                <span class="stack-chip">Linux PAM</span>
+                <span class="stack-chip">System Daemon</span>
+                <span class="stack-chip">Android</span>
+                <span class="stack-chip">Ubuntu Linux</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dynamic-row">
+        <span>ADDITIONAL ARCHIVE ENTRIES</span>
+        <span>[ Database-backed project feed slot — populated dynamically in production ]</span>
+      </div>
+    </section>
+
+    <section id="stack">
+      <div class="section-bar">
+        <div class="section-bar-title">02 / Technical Inventory</div>
+        <div class="section-bar-meta">
+          <span>Languages, Frameworks &amp; Platforms</span>
+          <span>Verified</span>
+        </div>
+      </div>
+
+      <div class="matrix-grid">
+        <div class="matrix-cell">
+          <h2>Languages</h2>
+          <ul class="matrix-list">
+            <li><span>TypeScript / JavaScript</span><span>Web &amp; Mobile</span></li>
+            <li><span>Java</span><span>Android &amp; Core</span></li>
+            <li><span>C / C++</span><span>Native / JNI / Foundational</span></li>
+            <li><span>Rust</span><span>Systems</span></li>
+            <li><span>Dart</span><span>Flutter</span></li>
+          </ul>
+        </div>
+        <div class="matrix-cell">
+          <h2>Web, Mobile &amp; Desktop</h2>
+          <ul class="matrix-list">
+            <li><span>React / Next.js / SolidJS</span><span>Frontend</span></li>
+            <li><span>Node.js</span><span>Backend</span></li>
+            <li><span>React Native / Expo</span><span>Mobile</span></li>
+            <li><span>Flutter</span><span>Cross-Platform</span></li>
+            <li><span>Electron / Tauri</span><span>Desktop</span></li>
+          </ul>
+        </div>
+        <div class="matrix-cell">
+          <h2>Data, OS &amp; Tooling</h2>
+          <ul class="matrix-list">
+            <li><span>SQLite / Drizzle ORM</span><span>Local &amp; Relational</span></li>
+            <li><span>Ubuntu Linux</span><span>Daily OS &amp; PAM</span></li>
+            <li><span>Git</span><span>Version Control</span></li>
+            <li><span>B.Tech CSE (AIML)</span><span>Coursework</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer id="contact" class="footer-grid">
+      <div class="footer-col">
+        <span class="doc-label">03 / Contact &amp; Links</span>
+        <p style="color: var(--ink-muted); max-width: 48ch; font-size: 0.95rem;">
+          Open to software engineering, systems, mobile, and full-stack internships.
+        </p>
+      </div>
+      <div class="footer-col">
+        <div class="contact-links">
+          <a class="contact-item" href="https://github.com/anubhav-anand22" target="_blank" rel="noopener noreferrer">
+            <span>GitHub</span>
+            <span>anubhav-anand22 -&gt;</span>
+          </a>
+          <div class="contact-item placeholder-slot">
+            <span>Email</span>
+            <span>[Add email]</span>
+          </div>
+          <div class="contact-item placeholder-slot">
+            <span>LinkedIn</span>
+            <span>[Add LinkedIn]</span>
+          </div>
+          <div class="contact-item placeholder-slot">
+            <span>Resume</span>
+            <span>[Add PDF link]</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const btn = document.getElementById('theme-toggle');
+      const saved = localStorage.getItem('portfolio-theme');
+      const initial = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      const apply = (t) => {
+        root.setAttribute('data-theme', t);
+        if (btn) btn.textContent = t === 'dark' ? 'Theme: Dark' : 'Theme: Light';
+      };
+      apply(initial);
+      if (btn) {
+        btn.addEventListener('click', () => {
+          const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          localStorage.setItem('portfolio-theme', next);
+          apply(next);
+        });
+      }
+    })();
+
+    document.querySelectorAll('.project-trigger').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.project-item');
+        const isOpen = item.getAttribute('data-open') === 'true';
+        item.setAttribute('data-open', String(!isOpen));
+        btn.setAttribute('aria-expanded', String(!isOpen));
+        const indicator = btn.querySelector('div:last-child span:last-child');
+        if (indicator) indicator.textContent = isOpen ? '[+]' : '[−]';
+      });
+    });
+  </script>
+</body>
+</html>

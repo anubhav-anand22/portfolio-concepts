@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anubhav Anand — Warm Clay &amp; Pebble Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sand: #F4ECE1;
+      --cream: #FFFBF5;
+      --clay: #C65D3B;
+      --olive: #2C3A2B;
+      --ink: #221D1A;
+      --ink-soft: #5E534C;
+      --border: #E0D3C3;
+      --font-serif: 'Fraunces', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+      --warm-card: #F0DFD3;
+      --db-bg: #EFE4D6;
+      --plate-bg: #FFFBF5;
+    }
+
+    html[data-theme="dark"] {
+      --sand: #191614;
+      --cream: #241F1C;
+      --clay: #D96B47;
+      --olive: #233022;
+      --ink: #F5EFE6;
+      --ink-soft: #C2B6AA;
+      --border: #3B332D;
+      --warm-card: #2E241E;
+      --db-bg: #2A231E;
+      --plate-bg: #FFFBF5;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background: var(--sand);
+      color: var(--ink);
+      font-size: 16px;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      padding: 1.75rem 1.25rem 4.5rem;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      gap: 2rem;
+    }
+
+    /* Pill Navbar */
+    .pill-nav {
+      background: var(--cream);
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--olive);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .theme-toggle {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--sand);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .nav-links a {
+      font-size: 0.86rem;
+      font-weight: 500;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .nav-links a:hover {
+      background: var(--clay);
+      color: var(--cream);
+    }
+
+    /* Organic Pebble Hero */
+    .hero-pebble {
+      background: var(--olive);
+      color: var(--cream);
+      border-radius: 44px;
+      padding: 3.5rem 3rem;
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 2.5rem;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--clay);
+      color: var(--cream);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 0.35rem 0.95rem;
+      border-radius: 999px;
+      margin-bottom: 1.25rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(3.3rem, 7.5vw, 6.2rem);
+      font-weight: 700;
+      line-height: 0.94;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.25rem;
+    }
+
+    h1 em {
+      font-style: italic;
+      font-weight: 500;
+      color: #F2C8B5;
+    }
+
+    .hero-lead {
+      color: rgba(255, 251, 245, 0.88);
+      max-width: 54ch;
+      font-size: 1.03rem;
+    }
+
+    .hero-svg-card {
+      background: rgba(255, 251, 245, 0.08);
+      border: 1.5px solid rgba(255, 251, 245, 0.22);
+      border-radius: 36px 14px 36px 14px;
+      padding: 1.5rem;
+    }
+
+    .hero-svg-card svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .hero-facts {
+      margin-top: 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: rgba(255, 251, 245, 0.8);
+      display: grid;
+      gap: 0.35rem;
+    }
+
+    /* Interactive Pebble Project Selector */
+    .projects-pebble {
+      background: var(--cream);
+      border: 1.5px solid var(--border);
+      border-radius: 40px;
+      padding: 2.5rem;
+    }
+
+    .section-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .section-top h2 {
+      font-family: var(--font-serif);
+      font-size: 2.1rem;
+      font-weight: 700;
+    }
+
+    .pill-tabs {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .p-tab {
+      cursor: pointer;
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.6rem 1.2rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--sand);
+      color: var(--ink);
+      transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+    }
+
+    .p-tab:hover {
+      border-color: var(--clay);
+    }
+
+    .p-tab[aria-selected="true"] {
+      background: var(--clay);
+      border-color: var(--clay);
+      color: var(--cream);
+    }
+
+    .project-stage {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2rem;
+      background: var(--sand);
+      border-radius: 28px;
+      padding: 2rem;
+      align-items: center;
+    }
+
+    .stage-meta {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--clay);
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .stage-title {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .stage-copy {
+      color: var(--ink-soft);
+      margin-bottom: 1.25rem;
+      max-width: 56ch;
+    }
+
+    .stage-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .stage-chip {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.3rem 0.85rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+    }
+
+    .stage-diagram {
+      background: var(--plate-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 24px;
+      padding: 1.25rem;
+    }
+
+    .stage-diagram svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .db-pill {
+      margin-top: 1.5rem;
+      padding: 0.85rem 1.25rem;
+      border-radius: 999px;
+      background: var(--db-bg);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+      text-align: center;
+    }
+
+    /* Rounded Stack Cards */
+    .stack-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .pebble-card {
+      background: var(--cream);
+      border: 1.5px solid var(--border);
+      border-radius: 32px;
+      padding: 1.75rem;
+    }
+
+    .pebble-card.warm {
+      background: var(--warm-card);
+      border-color: var(--border);
+    }
+
+    .pebble-card h3 {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      color: var(--clay);
+      margin-bottom: 0.85rem;
+    }
+
+    .pebble-card p {
+      color: var(--ink);
+      font-size: 0.94rem;
+      line-height: 1.7;
+    }
+
+    /* Footer */
+    .footer-pebble {
+      background: var(--olive);
+      color: var(--cream);
+      border-radius: 999px;
+      padding: 1.25rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a, .footer-links span {
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 251, 245, 0.35);
+    }
+
+    .footer-links a:hover {
+      background: var(--clay);
+      border-color: var(--clay);
+    }
+
+    .footer-links span {
+      border-style: dashed;
+      opacity: 0.8;
+    }
+
+    @media (max-width: 880px) {
+      body { padding: 1.15rem 0.85rem 3.5rem; }
+      .pill-nav { border-radius: 24px; }
+      .hero-pebble, .project-stage, .stack-row {
+        grid-template-columns: 1fr;
+      }
+      .hero-pebble { padding: 2.25rem 1.5rem; border-radius: 32px; }
+      .projects-pebble { padding: 1.5rem; border-radius: 28px; }
+      .project-stage { padding: 1.35rem; }
+      .footer-pebble { border-radius: 28px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="pill-nav">
+      <div class="brand">ANUBHAV ANAND // CLAY STUDIO 11</div>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#work">Projects</a>
+        <a href="#stack">Stack</a>
+        <a href="#contact">Contact</a>
+        <button class="theme-toggle" id="theme-toggle" type="button">Theme: Light</button>
+      </nav>
+    </header>
+
+    <section class="hero-pebble">
+      <div>
+        <span class="hero-badge">Systems · Mobile · Full-Stack</span>
+        <h1>Anubhav<br /><em>Anand</em></h1>
+        <p class="hero-lead">
+          3rd-year B.Tech CSE (AIML) student at KCC Institute of Technology and Management, Greater Noida (AKTU). I build offline-first Android applications, full-stack web services, and Linux PAM tooling.
+        </p>
+      </div>
+      <div class="hero-svg-card">
+        <svg viewBox="0 0 220 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Organic system nodes">
+          <rect x="10" y="22" width="60" height="34" rx="17" fill="#C65D3B" />
+          <text x="40" y="43" text-anchor="middle" font-family="monospace" font-size="9" fill="#FFFBF5">Mobile</text>
+          <path d="M70 39 C 95 39, 95 79, 120 79" stroke="#F2C8B5" stroke-width="2" />
+          <rect x="80" y="14" width="66" height="34" rx="17" stroke="#F2C8B5" stroke-width="1.5" />
+          <text x="113" y="35" text-anchor="middle" font-family="monospace" font-size="9" fill="#FFFBF5">Systems</text>
+          <rect x="120" y="62" width="88" height="36" rx="18" fill="#FFFBF5" />
+          <text x="164" y="84" text-anchor="middle" font-family="monospace" font-size="9" fill="#2C3A2B">Full-Stack</text>
+        </svg>
+        <div class="hero-facts">
+          <div>Noida / Greater Noida, IN</div>
+          <div>Open for SWE &amp; Systems Internships</div>
+          <div>Live Stats: [Backend Fetch Slot]</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" class="projects-pebble">
+      <div class="section-top">
+        <h2>Selected Work</h2>
+        <div class="pill-tabs" role="tablist" aria-label="Projects">
+          <button class="p-tab" role="tab" aria-selected="true" data-proj="ems" type="button">01 · AK EMS Mobile</button>
+          <button class="p-tab" role="tab" aria-selected="false" data-proj="trust" type="button">02 · TrustCore</button>
+          <button class="p-tab" role="tab" aria-selected="false" data-proj="pam" type="button">03 · Ubuntu PAM Auth</button>
+        </div>
+      </div>
+
+      <div class="project-stage" role="tabpanel">
+        <div>
+          <span class="stage-meta" id="st-meta">v1.1.0 · Offline-First Android · 214 Unit Tests</span>
+          <h3 class="stage-title" id="st-title">AK EMS Mobile</h3>
+          <p class="stage-copy" id="st-copy">
+            Offline-first Android expense manager built with Expo (SDK 57), React Native, TypeScript, expo-sqlite, drizzle-orm, and zustand. Includes multi-wallet balance tracking, SMS bill splitting, geofenced reminders, compressed WebP receipts, off-screen WebView PDF extraction, and per-ABI HDiffPatch delta updates via C/JNI.
+          </p>
+          <div class="stage-chips" id="st-chips">
+            <span class="stage-chip">Expo SDK 57</span>
+            <span class="stage-chip">React Native</span>
+            <span class="stage-chip">SQLite / Drizzle</span>
+            <span class="stage-chip">C / JNI Bridge</span>
+          </div>
+        </div>
+        <div class="stage-diagram" id="st-svg">
+          <svg viewBox="0 0 280 150" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="AK EMS curved flow">
+            <rect x="12" y="18" width="108" height="42" rx="21" fill="#2C3A2B" />
+            <text x="66" y="43" text-anchor="middle" font-family="monospace" font-size="10" fill="#FFFBF5">Expo RN + TS</text>
+            <path d="M120 39 C 145 39, 145 39, 162 39" stroke="#C65D3B" stroke-width="2" />
+            <rect x="162" y="18" width="106" height="42" rx="21" stroke="#2C3A2B" stroke-width="1.5" fill="#FFFBF5" />
+            <text x="215" y="43" text-anchor="middle" font-family="monospace" font-size="10" fill="#2C3A2B">SQLite / ORM</text>
+            <path d="M66 60 C 66 86, 140 72, 140 94" stroke="#C65D3B" stroke-width="2" />
+            <rect x="24" y="94" width="232" height="40" rx="20" fill="#C65D3B" />
+            <text x="140" y="118" text-anchor="middle" font-family="monospace" font-size="10" fill="#FFFBF5">C / JNI Per-ABI HDiffPatch</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="db-pill">
+        Additional projects will be fetched dynamically from the database when deployed.
+      </div>
+    </section>
+
+    <section id="stack" class="stack-row">
+      <div class="pebble-card">
+        <h3>Languages</h3>
+        <p>Java, JavaScript, TypeScript, C, C++ (foundational), Dart, Rust</p>
+      </div>
+      <div class="pebble-card">
+        <h3>Frameworks &amp; Data</h3>
+        <p>React, Next.js, SolidJS, Node.js, React Native / Expo, Flutter, Electron, Tauri, SQLite / Drizzle ORM</p>
+      </div>
+      <div class="pebble-card warm">
+        <h3>OS &amp; Academics</h3>
+        <p>Ubuntu Linux, Git · 3rd-year B.Tech CSE (AIML) at KCC Institute of Technology and Management (AKTU)</p>
+      </div>
+    </section>
+
+    <footer id="contact" class="footer-pebble">
+      <div>ANUBHAV ANAND · GREATER NOIDA</div>
+      <div class="footer-links">
+        <a href="https://github.com/anubhav-anand22" target="_blank" rel="noopener noreferrer">GitHub: anubhav-anand22</a>
+        <span>[Email]</span>
+        <span>[LinkedIn]</span>
+        <span>[Resume PDF]</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const btn = document.getElementById('theme-toggle');
+      const saved = localStorage.getItem('portfolio-theme');
+      const initial = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      const apply = (t) => {
+        root.setAttribute('data-theme', t);
+        if (btn) btn.textContent = t === 'dark' ? 'Theme: Dark' : 'Theme: Light';
+      };
+      apply(initial);
+      if (btn) {
+        btn.addEventListener('click', () => {
+          const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          localStorage.setItem('portfolio-theme', next);
+          apply(next);
+        });
+      }
+    })();
+
+    const data = {
+      ems: {
+        meta: 'v1.1.0 · Offline-First Android · 214 Unit Tests',
+        title: 'AK EMS Mobile',
+        copy: 'Offline-first Android expense manager built with Expo (SDK 57), React Native, TypeScript, expo-sqlite, drizzle-orm, and zustand. Includes multi-wallet balance tracking, SMS bill splitting, geofenced reminders, compressed WebP receipts, off-screen WebView PDF extraction, and per-ABI HDiffPatch delta updates via C/JNI.',
+        chips: ['Expo SDK 57', 'React Native', 'SQLite / Drizzle', 'C / JNI Bridge'],
+        svg: `<svg viewBox="0 0 280 150" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="AK EMS curved flow">
+          <rect x="12" y="18" width="108" height="42" rx="21" fill="#2C3A2B" />
+          <text x="66" y="43" text-anchor="middle" font-family="monospace" font-size="10" fill="#FFFBF5">Expo RN + TS</text>
+          <path d="M120 39 C 145 39, 145 39, 162 39" stroke="#C65D3B" stroke-width="2" />
+          <rect x="162" y="18" width="106" height="42" rx="21" stroke="#2C3A2B" stroke-width="1.5" fill="#FFFBF5" />
+          <text x="215" y="43" text-anchor="middle" font-family="monospace" font-size="10" fill="#2C3A2B">SQLite / ORM</text>
+          <path d="M66 60 C 66 86, 140 72, 140 94" stroke="#C65D3B" stroke-width="2" />
+          <rect x="24" y="94" width="232" height="40" rx="20" fill="#C65D3B" />
+          <text x="140" y="118" text-anchor="middle" font-family="monospace" font-size="10" fill="#FFFBF5">C / JNI Per-ABI HDiffPatch</text>
+        </svg>`
+      },
+      trust: {
+        meta: 'Build with भारत 4.0 (Oct 2026) · Top 25 / 125 Teams',
+        title: 'TrustCore',
+        copy: 'Local, privacy-focused AI inspection workbench built at KCC Institute of Technology and Management with Team BellTech Bunch. Selected in the Top 25 out of 125 competing teams.',
+        chips: ['Local-First AI', 'Privacy-Focused', 'Team BellTech Bunch'],
+        svg: `<svg viewBox="0 0 280 150" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="TrustCore curved flow">
+          <rect x="16" y="20" width="248" height="110" rx="34" stroke="#2C3A2B" stroke-width="1.5" stroke-dasharray="6 4" />
+          <rect x="34" y="54" width="88" height="44" rx="22" fill="#C65D3B" />
+          <text x="78" y="80" text-anchor="middle" font-family="monospace" font-size="10" fill="#FFFBF5">Local Input</text>
+          <path d="M122 76 C 138 76, 138 76, 156 76" stroke="#2C3A2B" stroke-width="2" />
+          <rect x="156" y="54" width="88" height="44" rx="22" fill="#2C3A2B" />
+          <text x="200" y="80" text-anchor="middle" font-family="monospace" font-size="10" fill="#FFFBF5">AI Inspect</text>
+        </svg>`
+      },
+      pam: {
+        meta: 'Linux Systems · In Progress',
+        title: 'Ubuntu PAM + Android Biometric Auth',
+        copy: 'Custom Linux Pluggable Authentication Module and background daemon paired with a companion Android app for biometric sudo and login authentication over LAN or internet with password fallback.',
+        chips: ['Linux PAM', 'Background Daemon', 'Android Biometric', 'Password Fallback'],
+        svg: `<svg viewBox="0 0 280 150" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Ubuntu PAM curved flow">
+          <rect x="14" y="24" width="102" height="42" rx="21" fill="#2C3A2B" />
+          <text x="65" y="49" text-anchor="middle" font-family="monospace" font-size="10" fill="#FFFBF5">Ubuntu PAM</text>
+          <path d="M116 45 C 142 45, 142 45, 162 45" stroke="#C65D3B" stroke-width="2" />
+          <rect x="162" y="24" width="104" height="42" rx="21" fill="#C65D3B" />
+          <text x="214" y="49" text-anchor="middle" font-family="monospace" font-size="10" fill="#FFFBF5">Android Bio</text>
+          <rect x="46" y="92" width="188" height="36" rx="18" stroke="#2C3A2B" stroke-width="1.5" stroke-dasharray="4 3" />
+          <text x="140" y="114" text-anchor="middle" font-family="monospace" font-size="9" fill="#2C3A2B">PASSWORD FALLBACK</text>
+        </svg>`
+      }
+    };
+
+    const tabs = document.querySelectorAll('.p-tab');
+    const stMeta = document.getElementById('st-meta');
+    const stTitle = document.getElementById('st-title');
+    const stCopy = document.getElementById('st-copy');
+    const stChips = document.getElementById('st-chips');
+    const stSvg = document.getElementById('st-svg');
+
+    tabs.forEach((t) => {
+      t.addEventListener('click', () => {
+        tabs.forEach((b) => b.setAttribute('aria-selected', 'false'));
+        t.setAttribute('aria-selected', 'true');
+        const item = data[t.getAttribute('data-proj')];
+        if (!item) return;
+        stMeta.textContent = item.meta;
+        stTitle.textContent = item.title;
+        stCopy.textContent = item.copy;
+        stChips.innerHTML = item.chips.map((c) => `<span class="stage-chip">${c}</span>`).join('');
+        stSvg.innerHTML = item.svg;
+      });
+    });
+  </script>
+</body>
+</html>

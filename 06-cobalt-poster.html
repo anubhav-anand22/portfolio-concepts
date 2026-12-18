@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anubhav Anand — International Poster Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cobalt: #1034D6;
+      --paper: #FAFAF7;
+      --vermilion: #E84118;
+      --ink: #0B0B0C;
+      --ink-muted: #404044;
+      --font-display: 'Barlow Condensed', 'Impact', 'Arial Narrow', sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --drawer-bg: #ffffff;
+      --plate-bg: #FAFAF7;
+    }
+
+    html[data-theme="dark"] {
+      --cobalt: #0D2699;
+      --paper: #141519;
+      --vermilion: #E84118;
+      --ink: #F3F2EC;
+      --ink-muted: #A9A9B2;
+      --drawer-bg: #1B1C22;
+      --plate-bg: #FAFAF7;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 16px;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--vermilion);
+      outline-offset: 2px;
+    }
+
+    /* Full-bleed Cobalt Poster Hero */
+    .band-cobalt {
+      background: var(--cobalt);
+      color: var(--paper);
+      border-bottom: 4px solid var(--ink);
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      border-bottom: 2px solid rgba(250, 250, 247, 0.28);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .topbar nav {
+      display: flex;
+      gap: 1.25rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .theme-toggle {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      background: transparent;
+      color: var(--paper);
+      border: 1.5px solid rgba(250, 250, 247, 0.55);
+      padding: 0.25rem 0.65rem;
+      cursor: pointer;
+    }
+
+    .topbar nav a {
+      padding-bottom: 2px;
+      border-bottom: 2px solid transparent;
+      transition: border-color 140ms ease;
+    }
+
+    .topbar nav a:hover {
+      border-bottom-color: var(--paper);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      align-items: end;
+      padding: 3.5rem 2rem 3rem;
+      gap: 2.5rem;
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    .hero-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      background: var(--vermilion);
+      color: var(--paper);
+      display: inline-block;
+      padding: 0.3rem 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(4.2rem, 11vw, 9.2rem);
+      font-weight: 800;
+      line-height: 0.86;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+    }
+
+    .hero-side {
+      border-left: 2px solid rgba(250, 250, 247, 0.35);
+      padding-left: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .hero-lead {
+      font-size: 1.04rem;
+      line-height: 1.55;
+      color: rgba(250, 250, 247, 0.92);
+    }
+
+    .hero-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      border-top: 2px solid rgba(250, 250, 247, 0.28);
+      padding-top: 1rem;
+    }
+
+    .hero-meta-grid span {
+      display: block;
+      opacity: 0.72;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+    }
+
+    /* Section Header Band with Bleeding Numeral */
+    .band-header {
+      position: relative;
+      background: var(--paper);
+      border-bottom: 3px solid var(--ink);
+      overflow: hidden;
+      padding: 2.25rem 2rem;
+    }
+
+    .band-header-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      position: relative;
+      z-index: 2;
+    }
+
+    .band-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 5vw, 4.2rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      line-height: 0.92;
+      letter-spacing: -0.01em;
+    }
+
+    .band-sub {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      color: var(--vermilion);
+      font-weight: 600;
+    }
+
+    .bleed-num {
+      position: absolute;
+      right: 1rem;
+      top: -1.4rem;
+      font-family: var(--font-display);
+      font-size: clamp(6rem, 14vw, 11rem);
+      font-weight: 800;
+      line-height: 0.8;
+      color: rgba(16, 52, 214, 0.1);
+      pointer-events: none;
+      user-select: none;
+      z-index: 1;
+    }
+
+    /* Stepped Project Strips with Instant Full-Row Inversion */
+    .project-strip {
+      border-bottom: 3px solid var(--ink);
+      background: var(--paper);
+    }
+
+    .strip-btn {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--ink);
+      text-align: left;
+      cursor: pointer;
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: 110px 1.6fr 1fr 180px;
+      align-items: center;
+      gap: 1.5rem;
+      transition: background-color 120ms ease, color 120ms ease;
+    }
+
+    .strip-btn:hover {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .strip-btn:hover .strip-meta,
+    .strip-btn:hover .strip-num {
+      color: var(--vermilion);
+    }
+
+    .strip-btn:hover .strip-pill {
+      border-color: var(--paper);
+      color: var(--paper);
+    }
+
+    .strip-num {
+      font-family: var(--font-display);
+      font-size: 3.2rem;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--cobalt);
+    }
+
+    .strip-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3.2vw, 2.8rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 0.96;
+    }
+
+    .strip-meta {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      margin-top: 0.35rem;
+    }
+
+    .strip-stack {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+    }
+
+    .strip-action {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .strip-pill {
+      border: 2px solid var(--ink);
+      padding: 0.2rem 0.55rem;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+    }
+
+    .strip-drawer {
+      display: none;
+      border-top: 2px solid var(--ink);
+      background: var(--drawer-bg);
+      padding: 2.25rem 2rem;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    .project-strip[data-open="true"] .strip-drawer {
+      display: grid;
+    }
+
+    .project-strip[data-open="true"] .strip-btn {
+      background: var(--cobalt);
+      color: var(--paper);
+    }
+
+    .project-strip[data-open="true"] .strip-num {
+      color: var(--paper);
+    }
+
+    .project-strip[data-open="true"] .strip-meta {
+      color: rgba(250, 250, 247, 0.82);
+    }
+
+    .project-strip[data-open="true"] .strip-pill {
+      border-color: var(--paper);
+      color: var(--paper);
+    }
+
+    .drawer-copy p {
+      font-size: 1.02rem;
+      color: var(--ink-muted);
+      max-width: 60ch;
+      margin-bottom: 1.25rem;
+    }
+
+    .drawer-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem 1.25rem;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+    }
+
+    .drawer-list li {
+      border-left: 3px solid var(--vermilion);
+      padding-left: 0.65rem;
+    }
+
+    .schematic-plate {
+      border: 2px solid var(--ink);
+      background: var(--plate-bg);
+      color: #0B0B0C;
+      padding: 1.25rem;
+    }
+
+    .schematic-plate svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .schematic-cap {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      margin-top: 0.75rem;
+      padding-top: 0.5rem;
+      border-top: 1px solid #0B0B0C;
+      color: #404044;
+    }
+
+    /* Vermilion Strip for Dynamic DB Notice */
+    .band-vermilion {
+      background: var(--vermilion);
+      color: var(--paper);
+      padding: 1.15rem 2rem;
+      border-bottom: 3px solid var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      text-transform: uppercase;
+    }
+
+    /* Stack Color-Blocked Columns */
+    .stack-columns {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 3px solid var(--ink);
+    }
+
+    .stack-col {
+      padding: 2.25rem 2rem;
+      border-right: 3px solid var(--ink);
+    }
+
+    .stack-col:last-child {
+      border-right: none;
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .stack-col h3 {
+      font-family: var(--font-display);
+      font-size: 1.85rem;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      letter-spacing: 0.01em;
+    }
+
+    .stack-col:last-child h3 {
+      color: var(--vermilion);
+    }
+
+    .stack-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+    }
+
+    .stack-tag {
+      border: 1.5px solid currentColor;
+      padding: 0.25rem 0.6rem;
+    }
+
+    /* Footer */
+    .band-footer {
+      background: var(--cobalt);
+      color: var(--paper);
+      padding: 3rem 2rem;
+    }
+
+    .footer-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .footer-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      line-height: 0.95;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+    }
+
+    .contact-box {
+      border: 2px solid var(--paper);
+      padding: 0.85rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      transition: background-color 140ms ease, color 140ms ease;
+    }
+
+    a.contact-box:hover {
+      background: var(--paper);
+      color: var(--cobalt);
+    }
+
+    .contact-box.muted {
+      border-style: dashed;
+      opacity: 0.85;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid, .strip-drawer, .stack-columns, .footer-inner {
+        grid-template-columns: 1fr;
+      }
+      .hero-side {
+        border-left: none;
+        border-top: 2px solid rgba(250, 250, 247, 0.35);
+        padding-left: 0;
+        padding-top: 1.5rem;
+      }
+      .strip-btn {
+        grid-template-columns: 70px 1fr auto;
+      }
+      .strip-stack {
+        display: none;
+      }
+      .stack-col {
+        border-right: none;
+        border-bottom: 3px solid var(--ink);
+      }
+      .stack-col:last-child {
+        border-bottom: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .drawer-list, .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .strip-btn {
+        padding: 1.5rem 1.25rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <section class="band-cobalt">
+    <header class="topbar">
+      <div>EXHIBITION 06 // ANUBHAV ANAND</div>
+      <nav aria-label="Primary">
+        <a href="#work">01 Work</a>
+        <a href="#stack">02 Stack</a>
+        <a href="#contact">03 Contact</a>
+        <button class="theme-toggle" id="theme-toggle" type="button">Theme: Light</button>
+      </nav>
+    </header>
+
+    <div class="hero-grid">
+      <div>
+        <span class="hero-kicker">Systems · Mobile · Full-Stack Engineer</span>
+        <h1>Anubhav<br />Anand</h1>
+      </div>
+      <div class="hero-side">
+        <p class="hero-lead">
+          3rd-year B.Tech CSE (AIML) student at KCC Institute of Technology and Management, Greater Noida (AKTU). I engineer offline-first mobile applications, full-stack web tools, and Linux system utilities.
+        </p>
+        <div class="hero-meta-grid">
+          <div><span>Location</span>Noida / Greater Noida</div>
+          <div><span>Target</span>SWE &amp; Systems Intern</div>
+          <div><span>Primary OS</span>Ubuntu Linux</div>
+          <div><span>Live Stats</span>[Backend Fetch]</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="band-header">
+      <div class="bleed-num" aria-hidden="true">01</div>
+      <div class="band-header-inner">
+        <h2 class="band-title">Selected Systems</h2>
+        <span class="band-sub">Click strip to inspect schematic</span>
+      </div>
+    </div>
+
+    <article class="project-strip" data-open="true">
+      <button class="strip-btn" type="button" aria-expanded="true">
+        <div class="strip-num">01</div>
+        <div>
+          <div class="strip-title">AK EMS Mobile</div>
+          <div class="strip-meta">v1.1.0 · Offline-First Android · 214 Tests</div>
+        </div>
+        <div class="strip-stack">Expo SDK 57 · RN · SQLite · Drizzle · C/JNI</div>
+        <div class="strip-action">
+          <span class="strip-pill">Shipped</span>
+          <span class="strip-toggle">[−]</span>
+        </div>
+      </button>
+      <div class="strip-drawer">
+        <div class="drawer-copy">
+          <p>
+            Offline-first Android expense manager engineered with Expo (SDK 57), React Native, TypeScript, <code>expo-sqlite</code>, <code>drizzle-orm</code>, and <code>zustand</code>. Designed for zero-network resilience and compact binary delta updates.
+          </p>
+          <ul class="drawer-list">
+            <li>Multi-wallet balance tracking</li>
+            <li>Bill splitting with SMS alerts</li>
+            <li>Geofenced payment reminders</li>
+            <li>Compressed WebP receipt storage</li>
+            <li>Off-screen WebView PDF extraction</li>
+            <li>Per-ABI HDiffPatch via C/JNI bridge</li>
+          </ul>
+        </div>
+        <div class="schematic-plate">
+          <svg viewBox="0 0 360 150" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="AK EMS Mobile architecture schematic">
+            <rect x="8" y="16" width="100" height="44" stroke="#0B0B0C" stroke-width="2" fill="#FAFAF7" />
+            <text x="58" y="42" text-anchor="middle" font-family="monospace" font-size="11" fill="#0B0B0C">Expo RN + TS</text>
+            <line x1="108" y1="38" x2="138" y2="38" stroke="#1034D6" stroke-width="2" />
+            <rect x="138" y="16" width="100" height="44" stroke="#0B0B0C" stroke-width="2" fill="#FAFAF7" />
+            <text x="188" y="42" text-anchor="middle" font-family="monospace" font-size="11" fill="#0B0B0C">Drizzle/SQLite</text>
+            <line x1="238" y1="38" x2="262" y2="38" stroke="#E84118" stroke-width="2" />
+            <rect x="262" y="16" width="90" height="44" stroke="#E84118" stroke-width="2" fill="#FAFAF7" />
+            <text x="307" y="42" text-anchor="middle" font-family="monospace" font-size="10" fill="#E84118">WebView PDF</text>
+            <line x1="58" y1="60" x2="58" y2="90" stroke="#1034D6" stroke-width="2" />
+            <rect x="8" y="90" width="344" height="44" stroke="#1034D6" stroke-width="2" fill="#1034D6" />
+            <text x="180" y="116" text-anchor="middle" font-family="monospace" font-size="11" fill="#FAFAF7">C / JNI BRIDGE — PER-ABI HDIFFPATCH DELTA</text>
+          </svg>
+          <div class="schematic-cap">Plate 01 — Local SQLite + Native C/JNI Delta Pipeline</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="project-strip" data-open="false">
+      <button class="strip-btn" type="button" aria-expanded="false">
+        <div class="strip-num">02</div>
+        <div>
+          <div class="strip-title">TrustCore</div>
+          <div class="strip-meta">Local AI Inspection Workbench · Oct 2026</div>
+        </div>
+        <div class="strip-stack">Local-First · Privacy-Focused · Team BellTech Bunch</div>
+        <div class="strip-action">
+          <span class="strip-pill">Top 25 / 125</span>
+          <span class="strip-toggle">[+]</span>
+        </div>
+      </button>
+      <div class="strip-drawer">
+        <div class="drawer-copy">
+          <p>
+            Local, privacy-focused AI inspection workbench built during the Build with भारत 4.0 hackathon at KCC Institute of Technology and Management (Oct 2026) with Team BellTech Bunch.
+          </p>
+          <ul class="drawer-list">
+            <li>Selected Top 25 out of 125 teams</li>
+            <li>Local-first inspection execution</li>
+            <li>Zero external payload leakage</li>
+            <li>Built under hackathon constraints</li>
+          </ul>
+        </div>
+        <div class="schematic-plate">
+          <svg viewBox="0 0 360 150" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="TrustCore local boundary schematic">
+            <rect x="12" y="14" width="336" height="122" stroke="#0B0B0C" stroke-width="2" stroke-dasharray="6 4" />
+            <text x="180" y="34" text-anchor="middle" font-family="monospace" font-size="10" fill="#E84118">LOCAL PRIVACY BOUNDARY</text>
+            <rect x="30" y="54" width="90" height="54" stroke="#1034D6" stroke-width="2" fill="#FAFAF7" />
+            <text x="75" y="85" text-anchor="middle" font-family="monospace" font-size="11" fill="#1034D6">Artifact</text>
+            <line x1="120" y1="81" x2="148" y2="81" stroke="#0B0B0C" stroke-width="2" />
+            <rect x="148" y="54" width="90" height="54" stroke="#0B0B0C" stroke-width="2" fill="#0B0B0C" />
+            <text x="193" y="85" text-anchor="middle" font-family="monospace" font-size="11" fill="#FAFAF7">Inspector</text>
+            <line x1="238" y1="81" x2="262" y2="81" stroke="#0B0B0C" stroke-width="2" />
+            <rect x="262" y="54" width="70" height="54" stroke="#E84118" stroke-width="2" fill="#FAFAF7" />
+            <text x="297" y="85" text-anchor="middle" font-family="monospace" font-size="11" fill="#E84118">Report</text>
+          </svg>
+          <div class="schematic-cap">Plate 02 — Local Inspection Workbench Boundary</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="project-strip" data-open="false">
+      <button class="strip-btn" type="button" aria-expanded="false">
+        <div class="strip-num">03</div>
+        <div>
+          <div class="strip-title">Ubuntu PAM + Android Auth</div>
+          <div class="strip-meta">Linux PAM · Background Daemon · Android</div>
+        </div>
+        <div class="strip-stack">PAM Shared Lib · Daemon · LAN/Internet</div>
+        <div class="strip-action">
+          <span class="strip-pill">In Progress</span>
+          <span class="strip-toggle">[+]</span>
+        </div>
+      </button>
+      <div class="strip-drawer">
+        <div class="drawer-copy">
+          <p>
+            Custom Linux Pluggable Authentication Module (PAM) and background daemon paired with a companion Android app for biometric <code>sudo</code> and login authentication over LAN or internet, retaining password fallback.
+          </p>
+          <ul class="drawer-list">
+            <li>Custom Linux PAM module</li>
+            <li>Persistent background daemon</li>
+            <li>Companion Android biometric app</li>
+            <li>Deterministic password fallback</li>
+          </ul>
+        </div>
+        <div class="schematic-plate">
+          <svg viewBox="0 0 360 150" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Ubuntu PAM and Android auth schematic">
+            <rect x="12" y="20" width="96" height="48" stroke="#0B0B0C" stroke-width="2" fill="#FAFAF7" />
+            <text x="60" y="48" text-anchor="middle" font-family="monospace" font-size="10" fill="#0B0B0C">sudo / login</text>
+            <line x1="108" y1="44" x2="138" y2="44" stroke="#1034D6" stroke-width="2" />
+            <rect x="138" y="20" width="96" height="48" stroke="#1034D6" stroke-width="2" fill="#1034D6" />
+            <text x="186" y="48" text-anchor="middle" font-family="monospace" font-size="10" fill="#FAFAF7">PAM + Daemon</text>
+            <line x1="234" y1="44" x2="262" y2="44" stroke="#E84118" stroke-width="2" />
+            <rect x="262" y="20" width="86" height="106" stroke="#E84118" stroke-width="2" fill="#FAFAF7" />
+            <text x="305" y="68" text-anchor="middle" font-family="monospace" font-size="10" fill="#E84118">Android</text>
+            <text x="305" y="84" text-anchor="middle" font-family="monospace" font-size="9" fill="#0B0B0C">Biometric</text>
+            <line x1="60" y1="68" x2="60" y2="92" stroke="#0B0B0C" stroke-width="2" />
+            <rect x="12" y="92" width="222" height="34" stroke="#0B0B0C" stroke-width="2" stroke-dasharray="4 3" />
+            <text x="123" y="113" text-anchor="middle" font-family="monospace" font-size="10" fill="#0B0B0C">PASSWORD FALLBACK PATH</text>
+          </svg>
+          <div class="schematic-cap">Plate 03 — PAM Authentication &amp; Fallback Flow</div>
+        </div>
+      </div>
+    </article>
+
+    <div class="band-vermilion">
+      <span>Dynamic Archive Feed</span>
+      <span>[ Additional projects &amp; live stats fetched from backend database at runtime ]</span>
+    </div>
+  </section>
+
+  <section id="stack">
+    <div class="band-header">
+      <div class="bleed-num" aria-hidden="true">02</div>
+      <div class="band-header-inner">
+        <h2 class="band-title">Technical Matrix</h2>
+        <span class="band-sub">Languages · Frameworks · Systems</span>
+      </div>
+    </div>
+
+    <div class="stack-columns">
+      <div class="stack-col">
+        <h3>Languages</h3>
+        <div class="stack-tags">
+          <span class="stack-tag">TypeScript</span>
+          <span class="stack-tag">JavaScript</span>
+          <span class="stack-tag">Java</span>
+          <span class="stack-tag">C</span>
+          <span class="stack-tag">C++ (foundational)</span>
+          <span class="stack-tag">Rust</span>
+          <span class="stack-tag">Dart</span>
+        </div>
+      </div>
+      <div class="stack-col">
+        <h3>Web &amp; Mobile</h3>
+        <div class="stack-tags">
+          <span class="stack-tag">React</span>
+          <span class="stack-tag">Next.js</span>
+          <span class="stack-tag">SolidJS</span>
+          <span class="stack-tag">Node.js</span>
+          <span class="stack-tag">React Native / Expo</span>
+          <span class="stack-tag">Flutter</span>
+          <span class="stack-tag">Electron</span>
+          <span class="stack-tag">Tauri</span>
+        </div>
+      </div>
+      <div class="stack-col">
+        <h3>Data &amp; Systems</h3>
+        <div class="stack-tags">
+          <span class="stack-tag">SQLite / Drizzle ORM</span>
+          <span class="stack-tag">Ubuntu Linux</span>
+          <span class="stack-tag">Git</span>
+          <span class="stack-tag">B.Tech CSE (AIML)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact" class="band-footer">
+    <div class="footer-inner">
+      <div class="footer-title">Open for SWE, Systems &amp; Mobile Internships</div>
+      <div class="contact-grid">
+        <a class="contact-box" href="https://github.com/anubhav-anand22" target="_blank" rel="noopener noreferrer">
+          <span>GitHub</span>
+          <span>anubhav-anand22 -&gt;</span>
+        </a>
+        <div class="contact-box muted">
+          <span>Email</span>
+          <span>[Add email]</span>
+        </div>
+        <div class="contact-box muted">
+          <span>LinkedIn</span>
+          <span>[Add LinkedIn]</span>
+        </div>
+        <div class="contact-box muted">
+          <span>Resume</span>
+          <span>[Add PDF]</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const btn = document.getElementById('theme-toggle');
+      const saved = localStorage.getItem('portfolio-theme');
+      const initial = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      const apply = (t) => {
+        root.setAttribute('data-theme', t);
+        if (btn) btn.textContent = t === 'dark' ? 'Theme: Dark' : 'Theme: Light';
+      };
+      apply(initial);
+      if (btn) {
+        btn.addEventListener('click', () => {
+          const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          localStorage.setItem('portfolio-theme', next);
+          apply(next);
+        });
+      }
+    })();
+
+    document.querySelectorAll('.strip-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const strip = btn.closest('.project-strip');
+        const open = strip.getAttribute('data-open') === 'true';
+        strip.setAttribute('data-open', String(!open));
+        btn.setAttribute('aria-expanded', String(!open));
+        const toggle = btn.querySelector('.strip-toggle');
+        if (toggle) toggle.textContent = open ? '[+]' : '[−]';
+      });
+    });
+  </script>
+</body>
+</html>

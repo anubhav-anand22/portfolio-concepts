@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anubhav Anand — Print Zine Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #fbf6ec;
+      --sage: #dce3d8;
+      --mustard: #f0c96c;
+      --terracotta: #d96b43;
+      --ink: #181816;
+      --ink-soft: #43423d;
+      --shadow: 3px 3px 0 #181816;
+      --font-display: 'Syne', 'Arial Black', sans-serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+      --card-white: #ffffff;
+    }
+
+    html[data-theme="dark"] {
+      --cream: #1f1e1b;
+      --sage: #2b3029;
+      --mustard: #8f7024;
+      --terracotta: #b85332;
+      --ink: #f3efe4;
+      --ink-soft: #c7c1b4;
+      --shadow: 3px 3px 0 #0b0b0a;
+      --card-white: #2a2824;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background: var(--sage);
+      color: var(--ink);
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .zine {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--cream);
+      border: 2px solid var(--ink);
+      box-shadow: var(--shadow);
+      padding: 1.5rem;
+    }
+
+    /* Top Nav Strip */
+    .zine-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      background: var(--mustard);
+    }
+
+    .zine-brand {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.04em;
+    }
+
+    .zine-links {
+      display: flex;
+      gap: 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+    }
+
+    .zine-links a, .theme-toggle {
+      padding: 0.25rem 0.6rem;
+      border: 1.5px solid var(--ink);
+      background: var(--cream);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: transform 120ms ease, background-color 120ms ease;
+    }
+
+    .zine-links a:hover, .theme-toggle:hover {
+      transform: translate(-1px, -1px);
+      background: var(--card-white);
+    }
+
+    /* Poster Hero */
+    .poster-hero {
+      display: grid;
+      grid-template-columns: 1.6fr 220px;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .issue-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
+      border: 1.5px solid var(--ink);
+      background: var(--sage);
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.6rem, 5.5vw, 4.4rem);
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.25rem;
+      text-transform: uppercase;
+    }
+
+    .hero-copy {
+      max-width: 56ch;
+      color: var(--ink-soft);
+      font-size: 1.02rem;
+    }
+
+    .portrait-cutout {
+      border: 2px solid var(--ink);
+      background: var(--sage);
+      box-shadow: var(--shadow);
+      padding: 0.75rem;
+      transform: rotate(1.2deg);
+    }
+
+    .portrait-box {
+      aspect-ratio: 1 / 1.15;
+      border: 1.5px dashed var(--ink);
+      background: var(--cream);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-soft);
+    }
+
+    .portrait-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      margin-top: 0.5rem;
+      text-align: center;
+      font-weight: 500;
+    }
+
+    /* Numbered Tabs Project Showcase */
+    .projects-wrap {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .tab-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .tab-btn {
+      text-align: left;
+      cursor: pointer;
+      background: var(--cream);
+      border: 2px solid var(--ink);
+      box-shadow: var(--shadow);
+      padding: 1rem;
+      font-family: inherit;
+      color: var(--ink);
+      transition: transform 120ms ease, background-color 120ms ease;
+    }
+
+    .tab-btn:hover {
+      transform: translate(-1px, -1px);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--terracotta);
+      color: #ffffff;
+    }
+
+    .tab-num {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .tab-name {
+      font-weight: 700;
+      font-size: 1rem;
+      display: block;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid var(--ink);
+      margin-bottom: 1.25rem;
+    }
+
+    .panel-header h2 {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 700;
+    }
+
+    .panel-badge {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 0.2rem 0.55rem;
+      border: 1.5px solid var(--ink);
+      background: var(--mustard);
+    }
+
+    .panel-body p {
+      color: var(--ink-soft);
+      margin-bottom: 1rem;
+      max-width: 62ch;
+    }
+
+    .panel-bullets {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.65rem;
+      margin-top: 1rem;
+    }
+
+    .panel-bullets li {
+      border: 1.5px solid var(--ink);
+      background: var(--sage);
+      padding: 0.65rem 0.85rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+    }
+
+    /* Two-column Stack & Stats */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .subhead {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.85rem;
+      font-weight: 600;
+    }
+
+    .pill-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .pill {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      padding: 0.3rem 0.6rem;
+      border: 1.5px solid var(--ink);
+      background: var(--card-white);
+    }
+
+    .placeholder-box {
+      border: 1.5px dashed var(--ink);
+      padding: 0.85rem 1rem;
+      background: var(--sage);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      margin-top: 0.75rem;
+    }
+
+    .zine-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+    }
+
+    .contact-strip {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .contact-strip a, .contact-strip span {
+      padding: 0.35rem 0.7rem;
+      border: 1.5px solid var(--ink);
+      background: var(--card-white);
+    }
+
+    @media (max-width: 820px) {
+      body { padding: 1.25rem 0.85rem 3rem; }
+      .poster-hero, .projects-wrap, .bottom-grid {
+        grid-template-columns: 1fr;
+      }
+      .portrait-cutout {
+        max-width: 220px;
+        transform: none;
+      }
+      .tab-list {
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 0.35rem;
+      }
+      .tab-btn {
+        min-width: 185px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+      .portrait-cutout { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="zine">
+    <header class="card zine-nav">
+      <div class="zine-brand">ANUBHAV ANAND // ISSUE 04</div>
+      <nav class="zine-links" aria-label="Primary">
+        <a href="#work">Projects</a>
+        <a href="#craft">Stack</a>
+        <a href="#reach">Contact</a>
+        <button class="theme-toggle" id="theme-toggle" type="button">Theme: Light</button>
+      </nav>
+    </header>
+
+    <section class="card poster-hero">
+      <div>
+        <span class="issue-tag">SYSTEMS · MOBILE · FULL-STACK</span>
+        <h1>Anubhav<br />Anand</h1>
+        <p class="hero-copy">
+          3rd-year B.Tech CSE (AIML) student at KCC Institute of Technology and Management, Greater Noida (AKTU). I build offline-first Android apps, full-stack web tools, and Linux authentication systems—seeking software engineering and systems internships.
+        </p>
+      </div>
+      <aside class="portrait-cutout" aria-label="Optional portrait slot">
+        <div class="portrait-box">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+            <rect x="4" y="4" width="36" height="36" stroke="currentColor" stroke-width="1.5" />
+            <circle cx="22" cy="17" r="6" stroke="currentColor" stroke-width="1.5" />
+            <path d="M10 36c2-6 6-9 12-9s10 3 12 9" stroke="currentColor" stroke-width="1.5" />
+          </svg>
+          <span>[Portrait Photo]</span>
+        </div>
+        <div class="portrait-label">NOIDA / GREATER NOIDA, IN</div>
+      </aside>
+    </section>
+
+    <section id="work" class="projects-wrap">
+      <div class="tab-list" role="tablist" aria-label="Projects">
+        <button class="tab-btn" role="tab" aria-selected="true" aria-controls="panel-1" id="tab-1" type="button">
+          <span class="tab-num">NO. 01 · SHIPPED</span>
+          <span class="tab-name">AK EMS Mobile (v1.1.0)</span>
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-2" id="tab-2" type="button">
+          <span class="tab-num">NO. 02 · TOP 25 / 125</span>
+          <span class="tab-name">TrustCore</span>
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-3" id="tab-3" type="button">
+          <span class="tab-num">NO. 03 · IN PROGRESS</span>
+          <span class="tab-name">Ubuntu PAM + Android Auth</span>
+        </button>
+      </div>
+
+      <div class="card">
+        <article class="tab-panel active" role="tabpanel" id="panel-1" aria-labelledby="tab-1">
+          <div class="panel-header">
+            <h2>AK EMS Mobile</h2>
+            <span class="panel-badge">v1.1.0 · 214 Unit Tests</span>
+          </div>
+          <div class="panel-body">
+            <p>
+              Offline-first Android expense manager engineered with Expo (SDK 57), React Native, TypeScript, <code>expo-sqlite</code>, <code>drizzle-orm</code>, and <code>zustand</code>.
+            </p>
+            <ul class="panel-bullets">
+              <li>Multi-wallet balance tracking</li>
+              <li>Bill splitting with SMS alerts</li>
+              <li>Geofenced reminders</li>
+              <li>Compressed WebP receipt attachments</li>
+              <li>Off-screen WebView PDF table extraction</li>
+              <li>Per-ABI HDiffPatch delta updates (C/JNI)</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="tab-panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2">
+          <div class="panel-header">
+            <h2>TrustCore</h2>
+            <span class="panel-badge">Build with भारत 4.0 · Top 25</span>
+          </div>
+          <div class="panel-body">
+            <p>
+              Local, privacy-focused AI inspection workbench built at the Build with भारत 4.0 hackathon (KCC Institute of Technology and Management, Oct 2026) with Team BellTech Bunch.
+            </p>
+            <ul class="panel-bullets">
+              <li>Selected in Top 25 out of 125 teams</li>
+              <li>Local-first, privacy-focused execution</li>
+              <li>Team BellTech Bunch</li>
+              <li>KCC Institute of Technology &amp; Management</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="tab-panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3">
+          <div class="panel-header">
+            <h2>Ubuntu PAM + Android Biometric Auth</h2>
+            <span class="panel-badge">Active Build</span>
+          </div>
+          <div class="panel-body">
+            <p>
+              Custom Linux Pluggable Authentication Module (PAM) and background daemon paired with a companion Android app for biometric <code>sudo</code> and login authentication over LAN or internet with password fallback.
+            </p>
+            <ul class="panel-bullets">
+              <li>Custom Linux PAM module</li>
+              <li>Background authentication daemon</li>
+              <li>Companion Android biometric app</li>
+              <li>LAN / internet + password fallback</li>
+            </ul>
+          </div>
+        </article>
+
+        <div class="placeholder-box">
+          More projects will be fetched dynamically from the database when deployed.
+        </div>
+      </div>
+    </section>
+
+    <section id="craft" class="bottom-grid">
+      <div class="card">
+        <div class="subhead">Languages &amp; Frameworks</div>
+        <div class="pill-wrap">
+          <span class="pill">Java</span>
+          <span class="pill">JavaScript</span>
+          <span class="pill">TypeScript</span>
+          <span class="pill">C</span>
+          <span class="pill">C++ (foundational)</span>
+          <span class="pill">Dart</span>
+          <span class="pill">Rust</span>
+          <span class="pill">React</span>
+          <span class="pill">Next.js</span>
+          <span class="pill">SolidJS</span>
+          <span class="pill">Node.js</span>
+          <span class="pill">React Native / Expo</span>
+          <span class="pill">Flutter</span>
+          <span class="pill">Electron</span>
+          <span class="pill">Tauri</span>
+          <span class="pill">SQLite / Drizzle ORM</span>
+          <span class="pill">Git</span>
+          <span class="pill">Ubuntu Linux</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="subhead">Academic &amp; Runtime Slots</div>
+        <p style="font-size: 0.94rem; color: var(--ink-soft); margin-bottom: 0.75rem;">
+          B.Tech CSE (AIML), 3rd Year — KCC Institute of Technology and Management, Greater Noida (AKTU).
+        </p>
+        <div class="placeholder-box">
+          GitHub &amp; DSA stats: [Backend-fetched filler slot]
+        </div>
+      </div>
+    </section>
+
+    <footer id="reach" class="card zine-footer">
+      <div>ANUBHAV ANAND · OPEN TO INTERNSHIPS</div>
+      <div class="contact-strip">
+        <a href="https://github.com/anubhav-anand22" target="_blank" rel="noopener noreferrer">GitHub: anubhav-anand22</a>
+        <span>[Email]</span>
+        <span>[LinkedIn]</span>
+        <span>[Resume PDF]</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const btn = document.getElementById('theme-toggle');
+      const saved = localStorage.getItem('portfolio-theme');
+      const initial = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      const apply = (t) => {
+        root.setAttribute('data-theme', t);
+        if (btn) btn.textContent = t === 'dark' ? 'Theme: Dark' : 'Theme: Light';
+      };
+      apply(initial);
+      if (btn) {
+        btn.addEventListener('click', () => {
+          const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          localStorage.setItem('portfolio-theme', next);
+          apply(next);
+        });
+      }
+    })();
+
+    const tabs = document.querySelectorAll('.tab-btn');
+    const panels = document.querySelectorAll('.tab-panel');
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((t) => t.setAttribute('aria-selected', 'false'));
+        panels.forEach((p) => p.classList.remove('active'));
+        tab.setAttribute('aria-selected', 'true');
+        const target = document.getElementById(tab.getAttribute('aria-controls'));
+        if (target) target.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
